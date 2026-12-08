@@ -2,7 +2,10 @@
 
 from local_configs import LocalConfigs
 from pathlib import Path
+from ra_configs import Platform
 from ra_configs import RA_Configs
+from ra_playlist_configs import RA_PlaylistConfigs
+from rom import Rom
 from roms_xml import RomsXML
 from wii_app_configs import Wii_AppConfigs
 from wii_ra_configs import WiiRA_Configs
@@ -28,17 +31,12 @@ class Init_Global_Configs:
         )
 
         # RA_Config
-        RA_Configs.lpl_file_name = Path("Capcom - CP System III.lpl")
-        RA_Configs.win_roms_relative_directory = Path("arcade\\cps3")
-        RA_Configs.wii_roms_relative_directory = "arcade/fba/cps3"
-        RA_Configs.android_roms_directory = "/storage/emulated/0/arcade/cps3"
-        RA_Configs.ipad_roms_directory = "~/Documents/RetroArch/arcade/cps3"
-        RA_Configs.ps3_roms_directory = "/dev_hdd0/game/RETROARCH/USRDIR/arcade/cps3"
-        RA_Configs.win_roms_directory = Path("X:\\arcade\\cps3")
-        RA_Configs.xbox_roms_directory = Path("E:\\arcade\\cps3")
+        RA_Configs.default_lpl_file_name = Path("Capcom - CP System III.lpl")
+        RA_Configs.set_roms_relative_directory("roms\\fbn\\cps3")
+        RA_Configs.set_roms_relative_directory("roms\\fba\\cps3", Platform.Wii_SD)
 
         # Wii_AppConfigs
-        Wii_AppConfigs.default_short_description = "Capcom Play System 3 Emulator"
+        Wii_AppConfigs.default_short_description = "Capcom Play System III Emulator"
 
         # WiiRA_Configs
         WiiRA_Configs.core_file_name = Path("fbalpha2012_cps3_libretro_wii.dol")
