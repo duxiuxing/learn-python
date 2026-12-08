@@ -113,7 +113,7 @@ if __name__ == "__main__":
                 rom=rom, include_crc32=True
             )
             if dst_rom_file_path.exists() and dst_rom_file_path.is_file():
-                print("【错误】ROM 文件已经存在，但未在 .xml 文件中配置")
+                print("【错误】ROM 文件已经存在，但未在 .xml 文件里配置")
                 continue
 
         if Helper.verify_exist_directory_ex(dst_rom_file_path.parent):

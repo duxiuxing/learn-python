@@ -1,8 +1,11 @@
 # -- coding: UTF-8 --
 
+from enum import Enum
 from local_configs import LocalConfigs
 from pathlib import Path
+from ra_configs import Platform
 from ra_configs import RA_Configs
+
 
 
 class WiiRA_Configs:
@@ -26,22 +29,14 @@ class WiiRA_Configs:
         return LocalConfigs.export_to_directory.joinpath(WiiRA_Configs.data_folder_name)
 
     @staticmethod
-    def wii_data_directory(wii_device) -> str:
-        return f"{wii_device}:/{WiiRA_Configs.data_folder_name}"
+    def wii_data_directory(platform: Platform) -> str:
+        return f"{platform.drive}:/{WiiRA_Configs.data_folder_name}"
 
-    # Wii 版 RetroArch 发布的年月日，比如 "20251120"
+    # Wii 端 RetroArch 发布的年月日，比如 "20251120"
     release_date = None
 
-    # Wii 版 RetroArch 的版本号，比如 "1.22.2"
+    # Wii 端 RetroArch 的版本号，比如 "1.22.2"
     version = None
-
-    @staticmethod
-    def wii_roms_directory(device) -> str:
-        return f"{device}:/{RA_Configs.wii_roms_relative_directory}"
-
-    @staticmethod
-    def wii_data_directory(device) -> str:
-        return f"{device}:/retroarch"
 
     settings_dict = {}
 

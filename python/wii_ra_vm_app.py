@@ -6,11 +6,13 @@ from helper import Helper
 from local_configs import LocalConfigs
 from pathlib import Path
 from PIL import Image
+from ra_configs import Platform
 from ra_configs import RA_Configs
 from ra_playlist import RA_Playlist
 from ra_playlist_configs import RA_PlaylistConfigs
 from ra_playlist_item import RA_PlaylistItem
 from resource_file_helper import ResourceFileHelper
+from rom import Rom
 from wii_app_configs import Wii_AppConfigs
 from wii_ra_configs import WiiRA_Configs
 from wiiflow_configs import WiiFlow_Configs
@@ -21,37 +23,6 @@ from wiiflow_roms_db import WiiFlow_RomsDB
 
 
 class WiiRA_VM_App:
-    @staticmethod
-    def init_playlist_configs(
-        rom_file_title_list: list | None = None,
-        wii_device=Wii_AppConfigs.DEVICE_SD,
-    ) -> RA_PlaylistConfigs:
-        game_list = []
-        if rom_file_title_list is None:
-            for rom in WiiFlow_RomsDB.all_roms():
-                game_list.append(WiiFlow_GamesDB.query_game(game_id=rom.game_id))
-        else:
-            for rom_file_title in rom_file_title_list:
-                rom = WiiFlow_RomsDB.query_rom(rom_file_title=rom_file_title)
-                game_list.append(WiiFlow_GamesDB.query_game(game_id=rom.game_id))
-
-        playlist_configs = RA_PlaylistConfigs()
-        playlist_configs.roms_relative_directory = Path(
-            RA_Configs.wii_roms_relative_directory
-        )
-        wii_roms_directory = WiiRA_Configs.wii_roms_directory(wii_device)
-        for game in sorted(game_list, key=lambda x: x.name):
-            rom = WiiFlow_RomsDB.query_rom(game_id=game.id)
-            item = RA_PlaylistItem(
-                path=f"{wii_roms_directory}/{rom.file_name()}",
-                label=game.name,
-                crc32=rom.crc32,
-                db_name=RA_Configs.lpl_file_name,
-            )
-            playlist_configs.item_list.append(item)
-
-        return playlist_configs
-
     def __init__(
         self,
         app_configs: Wii_AppConfigs,
@@ -63,9 +34,9 @@ class WiiRA_VM_App:
     def app_folder_name(self):
         plugin_name = WiiFlow_Configs.plugin_name.lower()
         if plugin_name == self.configs.app_folder_base_name:
-            return f"{self.configs.device}-{plugin_name}"
+            return f"{self.configs.platform.drive}-{plugin_name}"
         else:
-            return f"{self.configs.device}-{plugin_name}-{self.configs.app_folder_base_name}"
+            return f"{self.configs.platform.drive}-{plugin_name}-{self.configs.app_folder_base_name}"
 
     def win_app_directory(self) -> Path:
         return LocalConfigs.export_to_directory.joinpath(
@@ -73,13 +44,13 @@ class WiiRA_VM_App:
         )
 
     def wii_app_directory(self) -> str:
-        return f"{self.configs.device}:/apps/{self.app_folder_name()}"
+        return f"{self.configs.platform.drive}:/apps/{self.app_folder_name()}"
 
     def win_data_directory(self) -> Path:
         return LocalConfigs.export_to_directory.joinpath("retroarch")
 
     def wii_data_directory(self) -> str:
-        return f"{self.configs.device}:/{WiiRA_Configs.data_folder_name}"
+        return f"{self.configs.platform.drive}:/{WiiRA_Configs.data_folder_name}"
 
     # 拷贝 boot.dol，core 和 info 文件
     def export_core_files(self):
@@ -137,13 +108,13 @@ class WiiRA_VM_App:
             xml_file.write(f"  <name>{app_name}</name>\n")
             xml_file.write("  <author>MundoWiiHACK &amp; R-Sam</author>\n")
             xml_file.write(
-                f"  <version>{WiiRA_Configs.version}.{self.configs.device}</version>\n"
+                f"  <version>{WiiRA_Configs.version}.{self.configs.platform.drive.upper()}</version>\n"
             )
             xml_file.write(
                 f"  <release_date>{WiiRA_Configs.release_date}</release_date>\n"
             )
             xml_file.write(
-                f"  <short_description>{self.configs.short_description()}</short_description>\n"
+                f"  <short_description>{self.configs.short_description}</short_description>\n"
             )
             xml_file.write(f"  <long_description>{self.configs.long_description}")
 
@@ -158,7 +129,7 @@ class WiiRA_VM_App:
             if self.configs.rom is not None:
                 xml_file.write("  <arguments>\n")
                 xml_file.write(
-                    f"    <arg>{WiiRA_Configs.wii_roms_directory(self.configs.device)}</arg>\n"
+                    f"    <arg>{self.configs.wii_roms_directory()}</arg>\n"
                 )
                 rom_file_name = self.configs.rom.file_name().replace("&", "&amp;")
                 xml_file.write(f"    <arg>{rom_file_name}</arg>\n")
@@ -184,7 +155,7 @@ class WiiRA_VM_App:
             f'playlist_directory = "{app_dir}/playlists"',
             f'rgui_config_directory = "{data_dir}/config"',
             f'thumbnails_directory = "{data_dir}/thumbnails"',
-            # 在游戏列表中显示缩略图
+            # 在游戏列表显示缩略图
             'menu_thumbnails = "2"',
             'menu_left_thumbnails = "1"',
             'rgui_inline_thumbnails = "true"',
@@ -310,7 +281,7 @@ class WiiRA_VM_App:
             return
 
         lpl_file_path = self.win_app_directory().joinpath(
-            f"playlists\\{RA_Configs.lpl_file_name}",
+            f"playlists\\{self.playlist_configs.item_db_name}",
         )
 
         if not Helper.verify_exist_directory_ex(lpl_file_path.parent):
@@ -319,8 +290,7 @@ class WiiRA_VM_App:
         if lpl_file_path.exists() and lpl_file_path.is_file():
             lpl_file_path.unlink()
 
-        self.playlist_configs.lpl_file_path = lpl_file_path
-        self.playlist_configs.set_head(
+        self.playlist_configs.head = (
             "{\n"
             '  "version": "1.2",\n'
             f'  "default_core_path": "{self.core_file_wii_path()}",\n'
@@ -332,15 +302,15 @@ class WiiRA_VM_App:
         )
         self.playlist_configs.png_file_match_rom_file = False
         playlist = RA_Playlist(self.playlist_configs)
-        playlist.export_lpl_file()
+        playlist.export_lpl_file(lpl_file_path)
         old_dir = LocalConfigs.export_to_directory
         LocalConfigs.export_to_directory = LocalConfigs.export_to_directory.joinpath(
             "retroarch"
         )
-        playlist.export_thumbnails_boxarts()
-        playlist.export_thumbnails_logos()
-        playlist.export_thumbnails_snaps()
-        playlist.export_thumbnails_titles()
+        playlist.export_boxarts()
+        playlist.export_logos()
+        playlist.export_snaps()
+        playlist.export_titles()
         LocalConfigs.export_to_directory = old_dir
 
     def export_remap_file(self):
