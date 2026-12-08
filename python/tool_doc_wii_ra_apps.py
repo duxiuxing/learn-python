@@ -19,7 +19,7 @@ if __name__ == "__main__":
     Init_Global_Configs()
 
     doc_path = LocalConfigs.export_to_directory.joinpath(
-        f"{WiiFlow_Configs.plugin_name}的App (RA核心{WiiRA_Configs.version}版).md",
+        "README.md",
     )
     if doc_path.exists() and doc_path.is_file():
         doc_path.unlink()
@@ -54,7 +54,7 @@ if __name__ == "__main__":
         doc.write(
             f"# {WiiFlow_Configs.plugin_name} 街机游戏 App 列表\n\n"
             "1G1R1A 是 one Game one ROM one App 的缩写，意思是一个游戏只选取一个最佳版本的 ROM 文件，同时还有一个独立的 App 专门负责加载这个游戏的 ROM 文件。\n\n"
-            f"Wii 版的 RetroArch 使用以下核心来加载 {WiiFlow_Configs.plugin_name} 街机游戏：\n"
+            f"Wii 端的 RetroArch 使用以下核心来加载 {WiiFlow_Configs.plugin_name} 街机游戏：\n"
             f"- 核心名称：{WiiRA_Configs.core_name}\n"
             f"- 核心文件：{WiiRA_Configs.core_file_name}\n\n"
             f"以下这些 {WiiFlow_Configs.plugin_name} 街机游戏 App，都是基于以上核心制作的。\n\n"

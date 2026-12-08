@@ -2,11 +2,13 @@
 
 from init_global_configs import Init_Global_Configs
 from local_configs import LocalConfigs
+from ra_configs import Platform
 from ra_configs import RA_Configs
 from wii_app_configs import Wii_AppConfigs
 from wii_ra_configs import WiiRA_Configs
 from wii_ss_configs import WiiSS_Configs
 from wiiflow_configs import WiiFlow_Configs
+from pathlib import Path
 
 if __name__ == "__main__":
     Init_Global_Configs()
@@ -22,14 +24,9 @@ if __name__ == "__main__":
 
     print(
         "RA_Config:\n"
-        f"\tlpl_file_name = {RA_Configs.lpl_file_name}\n"
-        f"\troms_win_relative_directory = {RA_Configs.win_roms_relative_directory}\n"
-        f"\troms_wii_relative_directory = {RA_Configs.wii_roms_relative_directory}\n"
-        f"\tandroid_roms_directory = {RA_Configs.android_roms_directory}\n"
-        f"\tipad_roms_directory = {RA_Configs.ipad_roms_directory}\n"
-        f"\tps3_roms_directory = {RA_Configs.ps3_roms_directory}\n"
-        f"\twin_roms_directory = {RA_Configs.win_roms_directory}\n"
-        f"\txbox_roms_directory = {RA_Configs.xbox_roms_directory}"
+        f"\tlpl_file_name = {RA_Configs.default_lpl_file_name}\n"
+        f"\troms_relative_directory[Wii] = {RA_Configs.roms_relative_directory[Platform.Wii_SD]}\n"
+        f"\troms_relative_directory[Windows] = {RA_Configs.roms_relative_directory[Platform.Windows]}"
     )
 
     print(

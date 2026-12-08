@@ -99,12 +99,12 @@ def f6_print_rom_and_en_title_by_rom_file():
 def f7_check_game_element():
     plugin_name = WiiFlow_Configs.plugin_name
     wiiflow_all_games = WiiFlow_GamesDB.all_games()
-    print(f"在 {plugin_name}.xml 中发现 {len(wiiflow_all_games)} 个游戏")
+    print(f"在 {plugin_name}.xml 里发现 {len(wiiflow_all_games)} 个游戏")
     for wiiflow_game in wiiflow_all_games:
         game = GamesDB.query_game(game_id=wiiflow_game.id)
         if game is None:
             print(
-                f"【错误】{plugin_name}.xml 中的 <Game> 没有在 roms.xml 中配置："
+                f"【错误】{plugin_name}.xml 里的 <Game> 没有在 roms.xml 里配置："
                 f"id = {wiiflow_game.id}，en_title = {wiiflow_game.en_title}"
             )
             continue
@@ -113,7 +113,7 @@ def f7_check_game_element():
         zhcn_title_match = game.zhcn_title == wiiflow_game.zhcn_title
 
         if en_title_match and zhcn_title_match:
-            print(f"roms.xml 中的 <Game> 匹配：{game.en_title}，{game.zhcn_title}")
+            print(f"roms.xml 里的 <Game> 匹配：{game.en_title}，{game.zhcn_title}")
             continue
 
         en_title_msg = ""
@@ -135,7 +135,7 @@ def f7_check_game_element():
             )
 
         print(
-            f"【错误】roms.xml 中的 <Game> 不匹配：id = {game.id}"
+            f"【错误】roms.xml 里的 <Game> 不匹配：id = {game.id}"
             f"{en_title_msg}{zhcn_title_msg}"
         )
 
@@ -143,13 +143,13 @@ def f7_check_game_element():
 def f8_check_rom_element():
     plugin_name = WiiFlow_Configs.plugin_name
     wiiflow_all_roms = WiiFlow_RomsDB.all_roms()
-    print(f"在 {plugin_name}.ini 中发现 {len(wiiflow_all_roms)} 个 ROM 文件")
+    print(f"在 {plugin_name}.ini 里发现 {len(wiiflow_all_roms)} 个 ROM 文件")
     all_roms_match = True
     for wiiflow_rom in wiiflow_all_roms:
         rom = RomsDB.query_rom(rom_crc32=wiiflow_rom.crc32)
         if rom is None:
             print(
-                f"【错误】{plugin_name}.ini 中的 ROM 文件没有在 roms.xml 中配置："
+                f"【错误】{plugin_name}.ini 里的 ROM 文件没有在 roms.xml 里配置："
                 f"id = {wiiflow_rom.game_id}，rom_file_title = {wiiflow_rom.file_title}, rom_crc32 = {wiiflow_rom.crc32}"
             )
             continue
@@ -193,7 +193,7 @@ def f8_check_rom_element():
             )
 
         print(
-            f"【错误】roms.xml 中的 <Rom> 校验失败：file_name = {rom.file_name}"
+            f"【错误】roms.xml 里的 <Rom> 校验失败：file_name = {rom.file_name}"
             f"{rom_crc32_msg}{rom_bytes_msg}"
         )
 
@@ -212,8 +212,8 @@ if __name__ == "__main__":
             "4. 依据 en_title 音序打印 ROM 文件列表\n"
             "5. 依据 ROM 文件音序打印文件列表\n"
             "6. 依据 ROM 文件音序打印文件名和 en_title 列表\n"
-            f"7. 检查 {WiiFlow_Configs.plugin_name}.xml 和 rom.xml 里面的游戏名称\n"
-            f"8. 检查 {WiiFlow_Configs.plugin_name}.ini 和 rom.xml 里面的 crc32 和 bytes\n"
+            f"7. 检查 {WiiFlow_Configs.plugin_name}.xml 和 rom.xml 里的游戏名称\n"
+            f"8. 检查 {WiiFlow_Configs.plugin_name}.ini 和 rom.xml 里的 crc32 和 bytes\n"
             "其他输入表示退出\n"
         )
         user_input = input("请输入操作的序号 > ")
