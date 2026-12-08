@@ -205,7 +205,7 @@ def f7_8_export_snapshots_by_game_name(delete_dst_file_first: bool):
         game = WiiFlow_GamesDB.query_game(game_id=rom.game_id)
         if game is None:
             print(
-                f"【错误】未在 plugins_data 的 .xml 文件中配置：{rom.file_name()} id={rom.game_id}"
+                f"【错误】未在 plugins_data 的 .xml 文件里配置：{rom.file_name()} id={rom.game_id}"
             )
             continue
 

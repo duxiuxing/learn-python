@@ -24,9 +24,9 @@ class WiiSS_App:
     def app_folder_name(self):
         plugin_name = WiiFlow_Configs.plugin_name.lower()
         if plugin_name == self.configs.app_folder_base_name:
-            return f"{self.configs.device}-{plugin_name}-ss"
+            return f"{self.configs.platform.drive}-{plugin_name}-ss"
         else:
-            return f"{self.configs.device}-{plugin_name}-{self.configs.app_folder_base_name}-ss"
+            return f"{self.configs.platform.drive}-{plugin_name}-{self.configs.app_folder_base_name}-ss"
 
     def win_app_directory(self) -> Path:
         return LocalConfigs.export_to_directory.joinpath(
@@ -34,7 +34,7 @@ class WiiSS_App:
         )
 
     def wii_app_directory(self) -> str:
-        return f"{self.configs.device}:/apps/{self.app_folder_name()}"
+        return f"{self.configs.platform.drive}:/apps/{self.app_folder_name()}"
 
     def win_data_directory(self) -> Path:
         return LocalConfigs.export_to_directory.joinpath(
@@ -42,7 +42,7 @@ class WiiSS_App:
         )
 
     def wii_data_directory(self) -> str:
-        return f"{self.configs.device}:/private/{WiiSS_Configs.data_folder_name}"
+        return f"{self.configs.platform.drive}:/private/{WiiSS_Configs.data_folder_name}"
 
     # 拷贝 boot.dol
     def export_core_files(self):
@@ -55,18 +55,22 @@ class WiiSS_App:
 
     # logo 转 icon
     def export_icon_png(self):
-        game = Game(id=None, en_title=self.configs.app_name, zhcn_title=None)
-        src_icon_png_path = ResourceFileHelper.compute_game_media_file_path(
-            game, "logo", ".png"
+        src_icon_png_path = LocalConfigs.repository_directory.joinpath(
+            f"wii\\wad\\{self.configs.app_folder_base_name}\\res\\logo.png",
         )
         if not src_icon_png_path.exists():
-            game = GamesDB.query_game(game_id=self.configs.rom.game_id)
+            game = Game(id=None, en_title=self.configs.app_name, zhcn_title=None)
             src_icon_png_path = ResourceFileHelper.compute_game_media_file_path(
                 game, "logo", ".png"
             )
             if not src_icon_png_path.exists():
-                print(f"【错误】无效的源文件 {src_icon_png_path}")
-                return
+                game = GamesDB.query_game(game_id=self.configs.rom.game_id)
+                src_icon_png_path = ResourceFileHelper.compute_game_media_file_path(
+                    game, "logo", ".png"
+                )
+                if not src_icon_png_path.exists():
+                    print(f"【错误】无效的源文件 {src_icon_png_path}")
+                    return
 
         dst_icon_png_path = self.win_app_directory().joinpath("icon.png")
         if dst_icon_png_path.exists() and dst_icon_png_path.is_file():
@@ -85,12 +89,12 @@ class WiiSS_App:
             app_name = self.configs.app_name.replace("&", "&amp;")
             xml_file.write(f"  <name>{app_name}</name>\n")
             xml_file.write("  <author>SuperrSonic &amp; R-Sam</author>\n")
-            xml_file.write(f"  <version>{self.configs.device.upper()}</version>\n")
+            xml_file.write(f"  <version>{self.configs.platform.drive.upper()}</version>\n")
             xml_file.write(
                 f"  <release_date>{WiiSS_Configs.release_date}</release_date>\n"
             )
             xml_file.write(
-                f"  <short_description>{self.configs.short_description()}</short_description>\n"
+                f"  <short_description>{self.configs.short_description}</short_description>\n"
             )
             xml_file.write(f"  <long_description>{self.configs.long_description}")
 
@@ -105,7 +109,7 @@ class WiiSS_App:
             if self.configs.rom is not None:
                 xml_file.write("  <arguments>\n")
                 xml_file.write(
-                    f"    <arg>{WiiRA_Configs.wii_roms_directory(self.configs.device)}</arg>\n"
+                    f"    <arg>{self.configs.wii_roms_directory()}</arg>\n"
                 )
                 rom_file_name = self.configs.rom.file_name().replace("&", "&amp;")
                 xml_file.write(f"    <arg>{rom_file_name}</arg>\n")
@@ -158,7 +162,7 @@ class WiiSS_App:
             f'savestate_directory = "{data_dir}/savestates"',
             f'video_filter_dir = "{data_dir}/videofilters"',
             f'audio_filter_dir = "{data_dir}/audiofilters"',
-            f'rgui_browser_directory = "{WiiRA_Configs.wii_roms_directory(self.configs.device)}"',
+            f'rgui_browser_directory = "{self.configs.wii_roms_directory()}"',
             f'overlay_directory = "{data_dir}/overlays"',
             f'input_overlay = "{data_dir}/overlays/..."',
             # 菜单快捷组合键：L+R+Z+Start

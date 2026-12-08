@@ -4,13 +4,16 @@ from game import Game
 from games_db import GamesDB
 from helper import Helper
 from local_configs import LocalConfigs
+from logo import Logo
 from pathlib import Path
 from PIL import Image
+from ra_configs import Platform
 from ra_configs import RA_Configs
 from ra_playlist import RA_Playlist
 from ra_playlist_configs import RA_PlaylistConfigs
 from ra_playlist_item import RA_PlaylistItem
 from resource_file_helper import ResourceFileHelper
+from rom import Rom
 from wii_app_configs import Wii_AppConfigs
 from wii_ra_configs import WiiRA_Configs
 from wiiflow_configs import WiiFlow_Configs
@@ -22,35 +25,30 @@ from wiiflow_roms_db import WiiFlow_RomsDB
 
 class WiiRA_App:
     @staticmethod
-    def init_playlist_configs(
-        rom_file_title_list: list | None = None,
-        wii_device=Wii_AppConfigs.DEVICE_SD,
-    ) -> RA_PlaylistConfigs:
-        game_list = []
-        if rom_file_title_list is None:
-            for rom in WiiFlow_RomsDB.all_roms():
-                game_list.append(WiiFlow_GamesDB.query_game(game_id=rom.game_id))
-        else:
-            for rom_file_title in rom_file_title_list:
-                rom = WiiFlow_RomsDB.query_rom(rom_file_title=rom_file_title)
-                game_list.append(WiiFlow_GamesDB.query_game(game_id=rom.game_id))
-
-        playlist_configs = RA_PlaylistConfigs()
-        playlist_configs.roms_relative_directory = Path(
-            RA_Configs.wii_roms_relative_directory
+    def create_icon_png(app_configs: Wii_AppConfigs, icon_png_path: Path):
+        game = Game(id=None, en_title=app_configs.app_name, zhcn_title=None)
+        src_icon_png_path = ResourceFileHelper.compute_game_media_file_path(
+            game, "logo", ".png"
         )
-        wii_roms_directory = WiiRA_Configs.wii_roms_directory(wii_device)
-        for game in sorted(game_list, key=lambda x: x.name):
-            rom = WiiFlow_RomsDB.query_rom(game_id=game.id)
-            item = RA_PlaylistItem(
-                path=f"{wii_roms_directory}/{rom.file_name()}",
-                label=game.name,
-                crc32=rom.crc32,
-                db_name=RA_Configs.lpl_file_name,
+        if not src_icon_png_path.exists():
+            game = GamesDB.query_game(game_id=app_configs.rom.game_id)
+            src_icon_png_path = ResourceFileHelper.compute_game_media_file_path(
+                game, "logo", ".png"
             )
-            playlist_configs.item_list.append(item)
+            if not src_icon_png_path.exists():
+                print(f"【错误】无效的源文件 {src_icon_png_path}")
+                return
 
-        return playlist_configs
+        icon_png = Image.new("RGBA", (128, 48), (0, 0, 0, 0))
+        logo = Logo.resize(
+            src_icon_png_path,
+            max_width=icon_png.width,
+            max_height=icon_png.height,
+        )
+        x_offset = int((icon_png.width - logo.width) / 2)
+        y_offset = int((icon_png.height - logo.height) / 2)
+        icon_png.paste(logo, (x_offset, y_offset), mask=logo)
+        icon_png.save(icon_png_path)
 
     def __init__(
         self,
@@ -63,9 +61,9 @@ class WiiRA_App:
     def app_folder_name(self):
         plugin_name = WiiFlow_Configs.plugin_name.lower()
         if plugin_name == self.configs.app_folder_base_name:
-            return f"{self.configs.device}-{plugin_name}"
+            return f"{self.configs.platform.drive}-{plugin_name}"
         else:
-            return f"{self.configs.device}-{plugin_name}-{self.configs.app_folder_base_name}"
+            return f"{self.configs.platform.drive}-{plugin_name}-{self.configs.app_folder_base_name}"
 
     def win_app_directory(self) -> Path:
         return LocalConfigs.export_to_directory.joinpath(
@@ -73,7 +71,7 @@ class WiiRA_App:
         )
 
     def wii_app_directory(self) -> str:
-        return f"{self.configs.device}:/apps/{self.app_folder_name()}"
+        return f"{self.configs.platform.drive}:/apps/{self.app_folder_name()}"
 
     # 拷贝 boot.dol，如果是模拟器 App 还要拷贝 core 和 info 文件
     def export_core_files(self):
@@ -92,26 +90,19 @@ class WiiRA_App:
             src_core_file_path, self.win_app_directory().joinpath("boot.dol")
         )
 
-    # logo 转 icon
     def export_icon_png(self):
-        game = Game(id=None, en_title=self.configs.app_name, zhcn_title=None)
-        src_icon_png_path = ResourceFileHelper.compute_game_media_file_path(
-            game, "logo", ".png"
-        )
-        if not src_icon_png_path.exists():
-            game = GamesDB.query_game(game_id=self.configs.rom.game_id)
-            src_icon_png_path = ResourceFileHelper.compute_game_media_file_path(
-                game, "logo", ".png"
-            )
-            if not src_icon_png_path.exists():
-                print(f"【错误】无效的源文件 {src_icon_png_path}")
-                return
-
         dst_icon_png_path = self.win_app_directory().joinpath("icon.png")
         if dst_icon_png_path.exists() and dst_icon_png_path.is_file():
             dst_icon_png_path.unlink()
 
-        Image.open(src_icon_png_path).resize((128, 48)).save(dst_icon_png_path)
+        src_icon_png_path = LocalConfigs.repository_directory.joinpath(
+            f"wii\\apps\\{self.configs.app_folder_base_name}\\icon.png",
+        )
+        if src_icon_png_path.exists():
+            Helper.copy_file_if_not_exist(src_icon_png_path, dst_icon_png_path)
+            return
+
+        WiiRA_App.create_icon_png(self.configs, dst_icon_png_path)
 
     def export_meta_xml(self):
         meta_xml_path = self.win_app_directory().joinpath("meta.xml")
@@ -125,13 +116,13 @@ class WiiRA_App:
             xml_file.write(f"  <name>{app_name}</name>\n")
             xml_file.write("  <author>Libretro &amp; R-Sam</author>\n")
             xml_file.write(
-                f"  <version>{WiiRA_Configs.version}.{self.configs.device}</version>\n"
+                f"  <version>{WiiRA_Configs.version}-{self.configs.platform.drive.upper()}</version>\n"
             )
             xml_file.write(
                 f"  <release_date>{WiiRA_Configs.release_date}</release_date>\n"
             )
             xml_file.write(
-                f"  <short_description>{self.configs.short_description()}</short_description>\n"
+                f"  <short_description>{self.configs.short_description}</short_description>\n"
             )
             xml_file.write(f"  <long_description>{self.configs.long_description}")
 
@@ -145,9 +136,7 @@ class WiiRA_App:
 
             if self.configs.rom is not None:
                 xml_file.write("  <arguments>\n")
-                xml_file.write(
-                    f"    <arg>{WiiRA_Configs.wii_roms_directory(self.configs.device)}</arg>\n"
-                )
+                xml_file.write(f"    <arg>{self.configs.wii_roms_directory()}</arg>\n")
                 rom_file_name = self.configs.rom.file_name().replace("&", "&amp;")
                 xml_file.write(f"    <arg>{rom_file_name}</arg>\n")
                 xml_file.write("  </arguments>\n")
@@ -156,7 +145,7 @@ class WiiRA_App:
 
     def settings_dict(self):
         app_dir = self.wii_app_directory()
-        data_dir = WiiRA_Configs.wii_data_directory(self.configs.device)
+        data_dir = WiiRA_Configs.wii_data_directory(self.configs.platform)
 
         settings_list = [
             # 游戏画面宽高比：0=4:3 1=16:9 22=Core provided
@@ -172,7 +161,7 @@ class WiiRA_App:
             f'playlist_directory = "{app_dir}/playlists"',
             f'rgui_config_directory = "{data_dir}/config"',
             f'thumbnails_directory = "{data_dir}/thumbnails"',
-            # 在游戏列表中显示缩略图
+            # 在游戏列表显示缩略图
             'menu_thumbnails = "2"',
             'menu_left_thumbnails = "1"',
             'rgui_inline_thumbnails = "true"',
@@ -311,7 +300,7 @@ class WiiRA_App:
             return
 
         lpl_file_path = self.win_app_directory().joinpath(
-            f"playlists\\{RA_Configs.lpl_file_name}",
+            f"playlists\\{self.playlist_configs.item_db_name}",
         )
         if self.configs.use_favorites_as_playlist:
             lpl_file_path = self.win_app_directory().joinpath(
@@ -324,8 +313,7 @@ class WiiRA_App:
         if lpl_file_path.exists() and lpl_file_path.is_file():
             lpl_file_path.unlink()
 
-        self.playlist_configs.lpl_file_path = lpl_file_path
-        self.playlist_configs.set_head(
+        self.playlist_configs.head = (
             "{\n"
             '  "version": "1.5",\n'
             f'  "default_core_path": "{self.core_file_wii_path()}",\n'
@@ -339,15 +327,15 @@ class WiiRA_App:
         )
         self.playlist_configs.png_file_match_rom_file = True
         playlist = RA_Playlist(self.playlist_configs)
-        playlist.export_lpl_file()
+        playlist.export_lpl_file(lpl_file_path)
         old_dir = LocalConfigs.export_to_directory
         LocalConfigs.export_to_directory = LocalConfigs.export_to_directory.joinpath(
             "retroarch"
         )
-        playlist.export_thumbnails_boxarts()
-        playlist.export_thumbnails_logos()
-        playlist.export_thumbnails_snaps()
-        playlist.export_thumbnails_titles()
+        playlist.export_boxarts()
+        playlist.export_logos()
+        playlist.export_snaps()
+        playlist.export_titles()
         LocalConfigs.export_to_directory = old_dir
 
     def export_remap_file(self):
@@ -376,3 +364,69 @@ class WiiRA_App:
         self.export_cfg_file()
         self.export_playlist()
         self.export_remap_file()
+
+    def create_forwarder_dol(self):
+        src_file_path = LocalConfigs.repository_directory.joinpath(
+            "wii\\wad\\public\\forwarder.dol"
+        )
+
+        plugin_name = WiiFlow_Configs.plugin_name.lower()
+        app_folder_base_name_with_plugin_name = (
+            f"{plugin_name}-{self.configs.app_folder_base_name}"
+        )
+        if plugin_name == self.configs.app_folder_base_name:
+            app_folder_base_name_with_plugin_name = plugin_name
+
+        root_dir = LocalConfigs.repository_directory.joinpath("wii\\wad")
+        if Helper.files_in_letter_folder():
+            letter = self.configs.app_name.upper()[0]
+            if letter not in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+                letter = "#"
+            root_dir = root_dir.joinpath(letter)
+
+        dst_file_path = root_dir.joinpath(
+            f"{self.configs.app_folder_base_name}\\res\\boot-{app_folder_base_name_with_plugin_name}.dol"
+        )
+
+        Helper.verify_exist_directory_ex(dst_file_path.parent)
+        if dst_file_path.exists() and dst_file_path.is_file():
+            return
+
+        with open(src_file_path, "rb") as src, open(dst_file_path, "wb") as dst:
+            head_bytes = 0x77426
+            head = src.read(head_bytes)
+            dst.write(head)
+
+            path_list = [
+                f"%s:/apps/{Platform.Wii_SD.drive}-{app_folder_base_name_with_plugin_name}/boot.dol",
+                f"%s:/apps/{Platform.Wii_SD.drive}-{app_folder_base_name_with_plugin_name}-ss/boot.dol",
+                f"%s:/apps/{Platform.Wii_USB.drive}-{app_folder_base_name_with_plugin_name}/boot.dol",
+                f"%s:/apps/{Platform.Wii_USB.drive}-{app_folder_base_name_with_plugin_name}-ss/boot.dol",
+            ]
+
+            chunk_size_of_path_0 = 0x7752A - head_bytes
+            written_bytes = dst.write(path_list[0].encode("ascii"))
+            dst.write(b"\x00" * (chunk_size_of_path_0 - written_bytes))
+            src.seek(chunk_size_of_path_0, 1)
+
+            rb_mark = src.read(3)
+            if rb_mark != b"rb\x00":
+                return
+            dst.write(rb_mark)
+
+            chunk_size_of_path_1 = 0x77631 - 0x7752D
+            written_bytes = dst.write(path_list[1].encode("ascii"))
+            dst.write(b"\x00" * (chunk_size_of_path_1 - written_bytes))
+            src.seek(chunk_size_of_path_1, 1)
+
+            chunk_size_of_path_2 = 0x77735 - 0x77631
+            written_bytes = dst.write(path_list[2].encode("ascii"))
+            dst.write(b"\x00" * (chunk_size_of_path_2 - written_bytes))
+            src.seek(chunk_size_of_path_2, 1)
+
+            chunk_size_of_path_3 = 0x77E51 - 0x77735
+            written_bytes = dst.write(path_list[3].encode("ascii"))
+            dst.write(b"\x00" * (chunk_size_of_path_3 - written_bytes))
+            src.seek(chunk_size_of_path_3, 1)
+
+            dst.write(src.read())

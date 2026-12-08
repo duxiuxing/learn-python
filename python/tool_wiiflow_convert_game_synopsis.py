@@ -4,7 +4,6 @@ from init_global_configs import Init_Global_Configs
 from local_configs import LocalConfigs
 from pathlib import Path
 
-
 if __name__ == "__main__":
     Init_Global_Configs()
 
@@ -12,9 +11,7 @@ if __name__ == "__main__":
     # 但 WiiFlow 在显示中文句子的时候不会自动换行，需要在每个汉字之间加上空格才能有较好的显示效果，
     # 本函数用于生成 WiiFlow 专用排版格式的游戏摘要文本，原始的摘要文本存于 game_synopsis.md，
     # 转换后的摘要文本存于 game_synopsis.wiiflow.md，需要手动合入 .xml 文件
-    src_file_path = LocalConfigs.repository_directory.joinpath(
-        "doc\\game_synopsis.md"
-    )
+    src_file_path = LocalConfigs.repository_directory.joinpath("doc\\game_synopsis.md")
     if not src_file_path.exists() or not src_file_path.is_file():
         exit()
 
@@ -33,15 +30,26 @@ if __name__ == "__main__":
                 for char in src_line:
                     if len(dst_line) == 0:
                         dst_line = char
-                    elif dst_line[-1] in " 、：，。《》（）【】“”":
+                    elif dst_line[-1] in " 、：，。《（【“":
+                        dst_line += char
+                    elif char in " 、：；，。》）】”+-=":
                         dst_line += char
                     elif (
                         char
-                        in " 、：，。《》（）【】“”+-=1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                        in "1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
                     ):
-                        dst_line += char
+                        if (
+                            dst_line[-1]
+                            in "+-=1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
+                        ):
+                            dst_line += char
+                        else:
+                            dst_line += f" {char}"
                     else:
-                        dst_line += f" {char}"
+                        if dst_line[-1] == " ":
+                            dst_line += char
+                        else:
+                            dst_line += f" {char}"
 
                 dst_lines.append(dst_line)
 
