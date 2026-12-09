@@ -15,7 +15,8 @@ from wiiflow_games_db import WiiFlow_GamesDB
 from wiiflow_rom import WiiFlow_Rom
 from wiiflow_roms_db import WiiFlow_RomsDB
 
-# https://github.com/R-Sam-1980/cps3 的 wii-roms 分支
+# 生成 https://github.com/R-Sam-1980/cps3 里 wii-roms 分支的 README.md
+# 分支的 ROM 文件使用 cps3_ra_playlist.py 从 duxiuxing/cps3-db 分支拷贝过来
 if __name__ == "__main__":
     Init_Global_Configs()
 
@@ -25,7 +26,7 @@ if __name__ == "__main__":
 
     with open(doc_path, "w", encoding="utf-8") as doc:
         doc.write(
-            f"# {WiiFlow_Configs.plugin_name} 街机游戏整理\n\n"
+            "# Wii 端 CPS-3 街机游戏 ROM 文件整理\n\n"
             "1G1R 是 one Game one ROM 的缩写，意思是一个游戏只选取一个最佳版本的 ROM 文件。\n\n"
             "下面表格里的 ROM 文件，是按照 1G1R 的策略筛选整理的，"
             f"请使用 **{WiiRA_Configs.core_name}** 核心加载这些游戏：\n\n"

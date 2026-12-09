@@ -58,9 +58,8 @@ if __name__ == "__main__":
             continue
 
         print(
-            "\n1. 导出 ROM 文件\n"
-            "2. 导出 App 到 wii-apps-sd\n"
-            f"3. 创建 Wii Channel 使用的 .dol 文件\n"
+            "\n1. 导出 App 到 wii-apps-sd\n"
+            f"2. 创建 Wii Channel 使用的 .dol 文件\n"
             "其他输入表示退出"
         )
         user_input = input("请输入操作的序号 > ")
@@ -68,14 +67,6 @@ if __name__ == "__main__":
         try:
             number = int(user_input)
             if number == 1:
-                # 导出 ROM 文件
-                roms_dir = LocalConfigs.export_to_directory.joinpath(
-                    RA_Configs.roms_relative_directory[Platform.Wii_SD]
-                )
-                RA_Playlist(
-                    WiiFlow_Configs.create_playlist_configs(Platform.Wii_SD)
-                ).export_rom_files(roms_dir)
-            elif number == 2:
                 # 导出 App
                 Wii_AppFactory.export_game_ra_apps(Platform.Wii_SD)
 
@@ -87,7 +78,7 @@ if __name__ == "__main__":
                 playlist_configs.boxarts_folder = None
                 playlist_configs.logos_folder = None
                 WiiRA_App(plugin_app_configs, playlist_configs).export_all()
-            elif number == 3:
+            elif number == 2:
                 # 创建 .dol 文件
                 for app_configs in game_app_configs_list:
                     WiiRA_App(app_configs).create_forwarder_dol()
