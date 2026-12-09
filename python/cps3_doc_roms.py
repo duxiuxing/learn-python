@@ -39,5 +39,9 @@ if __name__ == "__main__":
             game = GamesDB.query_game(game_id=rom.game_id)
 
             game_name = re.sub(r"\[.*?\]", "", game.zhcn_title[4:])
+            # 在“J - 街头霸王3 三度冲击 - 未来战斗”后面加上“(宽屏版)”
+            if rom.crc32 == "CF8E6FA9":
+                game_name = game_name + "(宽屏版)"
+
             index = index + 1
             doc.write(f"{index} | {rom.file_name} | {rom.crc32} | {game_name}\n")
