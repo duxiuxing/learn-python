@@ -14,6 +14,7 @@ from ra_playlist_item import RA_PlaylistItem
 from rom import Rom
 from roms_db import RomsDB
 
+# 按照中文名的音序排列
 cps3_rom_list = [
     # C - 赤色大地
     Rom("redearth.zip"),
@@ -34,6 +35,7 @@ cps3_rom_list = [
 if __name__ == "__main__":
     Init_Global_Configs()
 
+    fbn_rom_list = cps3_rom_list
     configs = None
     label_type = LabelType.ZHCN
 
@@ -63,39 +65,39 @@ if __name__ == "__main__":
         try:
             platform_index = int(user_input)
             if platform_index == Platform.Android.index:
-                configs = RA_PlaylistConfigs(cps3_rom_list, Platform.Android)
+                configs = RA_PlaylistConfigs(fbn_rom_list, Platform.Android)
                 break
             elif platform_index == Platform.iPadOS.index:
-                configs = RA_PlaylistConfigs(cps3_rom_list, Platform.iPadOS)
+                configs = RA_PlaylistConfigs(fbn_rom_list, Platform.iPadOS)
                 break
             elif platform_index == Platform.PS3.index:
-                rom_list = []
-                for rom in cps3_rom_list:
+                fbn_light_rom_list = []
+                for rom in fbn_rom_list:
                     if rom.file_name == "sfiii3ws.zip":
                         # PS3 不支持 J - 街头霸王3[.3] 三度冲击 - 未来战斗(宽屏版)
                         continue
-                    rom_list.append(rom)
-                configs = RA_PlaylistConfigs(rom_list, Platform.PS3)
+                    fbn_light_rom_list.append(rom)
+                configs = RA_PlaylistConfigs(fbn_light_rom_list, Platform.PS3)
                 break
             elif platform_index == Platform.tvOS.index:
-                configs = RA_PlaylistConfigs(cps3_rom_list, Platform.tvOS)
+                configs = RA_PlaylistConfigs(fbn_rom_list, Platform.tvOS)
                 break
             elif platform_index == Platform.Wii_SD.index:
-                configs = RA_PlaylistConfigs(cps3_rom_list, Platform.Wii_SD)
+                configs = RA_PlaylistConfigs(fbn_rom_list, Platform.Wii_SD)
                 label_type = LabelType.EN
                 break
             elif platform_index == Platform.Wii_USB.index:
-                configs = RA_PlaylistConfigs(cps3_rom_list, Platform.Wii_USB)
+                configs = RA_PlaylistConfigs(fbn_rom_list, Platform.Wii_USB)
                 label_type = LabelType.EN
                 break
             elif platform_index == Platform.WiiU.index:
-                configs = RA_PlaylistConfigs(cps3_rom_list, Platform.WiiU)
+                configs = RA_PlaylistConfigs(fbn_rom_list, Platform.WiiU)
                 break
             elif platform_index == Platform.Windows.index:
-                configs = RA_PlaylistConfigs(cps3_rom_list, Platform.Windows)
+                configs = RA_PlaylistConfigs(fbn_rom_list, Platform.Windows)
                 break
             elif platform_index == Platform.XBOX.index:
-                configs = RA_PlaylistConfigs(cps3_rom_list, Platform.XBOX)
+                configs = RA_PlaylistConfigs(fbn_rom_list, Platform.XBOX)
                 break
             else:
                 exit()
