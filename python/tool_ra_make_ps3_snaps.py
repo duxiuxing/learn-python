@@ -16,7 +16,7 @@ LOGO_PNG_X = 120
 LOGO_PNG_Y = 200
 
 
-def make_logo_png(logo_path):
+def create_logo_png(logo_path):
     logo_png = Image.new(
         "RGBA", (SNAP_WIDTH - LOGO_PNG_X, SNAP_HEIGHT - LOGO_PNG_Y), (0, 0, 0, 0)
     )
@@ -87,10 +87,14 @@ if __name__ == "__main__":
         dst_snap = Image.new("RGBA", (SNAP_WIDTH, SNAP_HEIGHT), (0, 0, 0, 0))
 
         src_snap = Image.open(src_snap_dir.joinpath(png_file_name))
+        if src_snap.height > SNAP_HEIGHT:
+            new_height = SNAP_HEIGHT
+            new_width = int((new_height * src_snap.width) / src_snap.height)
+            src_snap = src_snap.resize((new_width, new_height))
         dst_snap.paste(src_snap, (int((SNAP_WIDTH - src_snap.width) / 2), 0))
 
         logo_path = src_logo_dir.joinpath(png_file_name)
-        logo_png = make_logo_png(logo_path)
+        logo_png = create_logo_png(logo_path)
         dst_snap.paste(logo_png, (LOGO_PNG_X, LOGO_PNG_Y), mask=logo_png)
 
         dst_snap_path = dst_snap_dir.joinpath(png_file_name)
