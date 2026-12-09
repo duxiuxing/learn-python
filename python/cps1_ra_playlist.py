@@ -13,6 +13,7 @@ from ra_playlist_item import LabelType
 from ra_playlist_item import RA_PlaylistItem
 from rom import Rom
 from roms_db import RomsDB
+from wiiflow_configs import WiiFlow_Configs
 
 # 按照中文名的音序排列
 cps1_rom_list = [
@@ -129,11 +130,11 @@ if __name__ == "__main__":
                 configs = RA_PlaylistConfigs(fbn_rom_list, Platform.tvOS)
                 break
             elif platform_index == Platform.Wii_SD.index:
-                configs = RA_PlaylistConfigs(fbn_rom_list, Platform.Wii_SD)
+                configs = WiiFlow_Configs.create_playlist_configs(Platform.Wii_SD)
                 label_type = LabelType.EN
                 break
             elif platform_index == Platform.Wii_USB.index:
-                configs = RA_PlaylistConfigs(fbn_rom_list, Platform.Wii_USB)
+                configs = WiiFlow_Configs.create_playlist_configs(Platform.Wii_USB)
                 label_type = LabelType.EN
                 break
             elif platform_index == Platform.WiiU.index:

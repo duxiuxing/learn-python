@@ -13,7 +13,8 @@ from rom import Rom
 from roms_db import RomsDB
 from wiiflow_configs import WiiFlow_Configs
 
-# https://github.com/R-Sam-1980/cps1 的 fbn-roms 分支
+# 生成 https://github.com/R-Sam-1980/cps1 里 fbn-roms 分支的 README.md
+# 分支的 ROM 文件使用 cps1_ra_playlist.py 从 duxiuxing/cps1-db 分支拷贝过来
 if __name__ == "__main__":
     Init_Global_Configs()
 
@@ -25,7 +26,7 @@ if __name__ == "__main__":
 
     with open(doc_path, "w", encoding="utf-8") as doc:
         doc.write(
-            f"# {WiiFlow_Configs.plugin_name} 街机游戏 ROM 文件整理\n\n"
+            "# CPS-1 街机游戏 ROM 文件整理\n\n"
             "1G1R 是 one Game one ROM 的缩写，意思是一个游戏只选取一个最佳版本的 ROM 文件。\n\n"
             "下面表格里的 ROM 文件，是根据 FBNeo - Arcade Games.rdb 数据库里的描述，按照 1G1R 的策略筛选整理的，"
             "请优先使用 **Arcade (FinalBurn Neo)** 核心加载这些游戏：\n\n"
