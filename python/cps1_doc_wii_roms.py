@@ -56,7 +56,7 @@ if __name__ == "__main__":
             )
 
         doc.write(
-            "\nWii 端最新版的 RetroArch 存在较明显的兼容性和稳定性问题，测试表明，最新 1.22.2 版本的核心文件"
+            "\nWii 端最新版的 RetroArch 存在较明显的兼容性和稳定性问题，测试表明，1.22.2 版本的核心文件"
             f" {WiiRA_Configs.core_file_name} 在访问 USB 设备的时候经常出错，频繁读写存档会造成程序崩溃甚至死机。"
             f"因此大部分情况下，更推荐使用 **SS‑Hexaeco** 里的核心文件 {WiiSS_Configs.core_file_name} 来加载以上的 ROM 文件。\n\n"
             "> **SS‑Hexaeco**（又称 RA‑Hexaeco），其中 SS = SuperrSonic，是这个改版作者的网名，Hexaeco 是项目名。"
