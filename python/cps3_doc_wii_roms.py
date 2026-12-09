@@ -51,11 +51,11 @@ if __name__ == "__main__":
             )
 
         doc.write(
-            "\nWii 端最新版的 RetroArch 存在较明显的兼容性和稳定性问题，不过在加载以上 ROM 文件时，"
-            f"如果使用最新（1.22.2）版 RetroArch 里的核心文件（{WiiRA_Configs.core_file_name}），游戏流畅度会有明显改善。\n\n"
-            f"首次加载游戏时，{WiiRA_Configs.core_name} 核心需要额外耗时，在 SD 卡的 retroarch\\system\\cache 目录里生成缓存文件，"
+            "\n虽然 Wii 端最新版的 RetroArch 存在较明显的兼容性和稳定性问题，但是对比测试表明，"
+            f"如果选择 1.22.2 版本的核心文件 {WiiRA_Configs.core_file_name} 来加载以上的 ROM 文件，游戏流畅度会有明显改善。\n\n"
+            f"首次加载 ROM 文件的时候，{WiiRA_Configs.core_name} 核心需要额外耗时，在 SD 卡的 retroarch/system/cache 目录里生成缓存文件，"
             "所有缓存文件的总大小约 460 MB。缓存文件生成完毕之后，后续每次加载游戏的耗时都会显著缩短。\n\n"
-            "Wii 虽比 CPS3 晚面世近 10 年，但受限于主机机能和模拟器当前的优化程度，仍无法做到“完美运行”。"
+            "Wii 虽比 CPS-3 基板晚面世近 10 年，但受限于主机机能和模拟器当前的优化程度，仍无法做到“完美运行”。"
             "Wii 端的 RetroArch 可以借助跳帧（Frameskip）换取游戏流畅度，"
             "因此，如果只是想尝鲜，Wii 是可行的选择，但如果追求完整体验，建议还是选择性能更强的设备吧。\n"
         )
