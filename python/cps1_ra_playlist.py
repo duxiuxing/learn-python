@@ -185,6 +185,16 @@ if __name__ == "__main__":
             if lpl_file_name is None:
                 exit()
             else:
+                if lpl_file_name == Path("Ring - CP System I.lpl"):
+                    new_rom_list = []
+                    rom_file_name_list = ["qad.zip", "cworld2j.zip", "qtono2j.zip"]
+                    for rom in configs.rom_list:
+                        if rom.file_name in rom_file_name_list:
+                            continue
+                        else:
+                            new_rom_list.append(rom)
+                    configs.rom_list = new_rom_list
+
                 configs.item_db_name = lpl_file_name
 
                 if (
