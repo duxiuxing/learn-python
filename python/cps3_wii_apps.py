@@ -8,28 +8,29 @@ from ra_configs import RA_Configs
 from ra_playlist import RA_Playlist
 from ra_playlist_configs import RA_PlaylistConfigs
 from wii_app_configs import Wii_AppConfigs
-from wii_app_factory import game_app_configs_list, Wii_AppFactory
+from wii_app_factory import Wii_AppFactory
 from wii_ra_app import WiiRA_App
-from wii_ra_configs import WiiRA_Configs
 from wiiflow_configs import WiiFlow_Configs
 
 if __name__ == "__main__":
     Init_Global_Configs()
 
-    Wii_AppFactory.add_arcade_game_app_configs(
-        rom_file_title="jojo", app_name="JoJo's Venture 1", remap="jojo"
+    rm_jojo = "jojo"
+
+    Wii_AppFactory.add_arcade_game(
+        rom_file_title="jojo", app_name="JoJo's Venture 1", remap=rm_jojo
     )
-    Wii_AppFactory.add_arcade_game_app_configs(
-        rom_file_title="jojoba", app_name="JoJo's Venture 2", remap="jojo"
+    Wii_AppFactory.add_arcade_game(
+        rom_file_title="jojoba", app_name="JoJo's Venture 2", remap=rm_jojo
     )
-    Wii_AppFactory.add_arcade_game_app_configs(rom_file_title="redearth")
-    Wii_AppFactory.add_arcade_game_app_configs(
+    Wii_AppFactory.add_arcade_game(rom_file_title="redearth")
+    Wii_AppFactory.add_arcade_game(
         rom_file_title="sfiii", app_name="Street Fighter 3.1"
     )
-    Wii_AppFactory.add_arcade_game_app_configs(
+    Wii_AppFactory.add_arcade_game(
         rom_file_title="sfiii2", app_name="Street Fighter 3.2"
     )
-    Wii_AppFactory.add_arcade_game_app_configs(
+    Wii_AppFactory.add_arcade_game(
         rom_file_title="sfiii3", app_name="Street Fighter 3.3"
     )
 
@@ -58,8 +59,8 @@ if __name__ == "__main__":
             continue
 
         print(
-            "\n1. 导出 App 到 wii-apps-sd\n"
-            f"2. 创建 Wii Channel 使用的 .dol 文件\n"
+            f"\n1. 创建 Wii Channel 使用的 .dol 文件\n"
+            "2. 导出 App 到 wii-apps-sd\n"
             "其他输入表示退出"
         )
         user_input = input("请输入操作的序号 > ")
@@ -67,8 +68,13 @@ if __name__ == "__main__":
         try:
             number = int(user_input)
             if number == 1:
+                # 创建 .dol 文件
+                for app_configs in Wii_AppFactory.all_app_configs_list:
+                    WiiRA_App(app_configs).create_forwarder_dol()
+                WiiRA_App(plugin_app_configs).create_forwarder_dol()
+            elif number == 2:
                 # 导出 App
-                Wii_AppFactory.export_game_ra_apps(Platform.Wii_SD)
+                Wii_AppFactory.export_ra_apps(Platform.Wii_SD)
 
                 plugin_app_configs.platform = Platform.Wii_SD
                 plugin_app_configs.use_favorites_as_playlist = True
@@ -78,11 +84,6 @@ if __name__ == "__main__":
                 playlist_configs.boxarts_folder = None
                 playlist_configs.logos_folder = None
                 WiiRA_App(plugin_app_configs, playlist_configs).export_all()
-            elif number == 2:
-                # 创建 .dol 文件
-                for app_configs in game_app_configs_list:
-                    WiiRA_App(app_configs).create_forwarder_dol()
-                WiiRA_App(plugin_app_configs).create_forwarder_dol()
             else:
                 break
         except ValueError:
