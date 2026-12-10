@@ -1,5 +1,12 @@
 # -- coding: UTF-8 --
 
+from enum import Enum
+
+
+class LabelType(Enum):
+    EN = 1
+    ZHCN = 2
+
 
 class RA_PlaylistItem:
     def __init__(
