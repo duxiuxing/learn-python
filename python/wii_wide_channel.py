@@ -276,8 +276,11 @@ class WChannel:
             )
             return
 
+        logo_path = self.res_directory().joinpath("icon.png")
+        if not logo_path.exists():
+            logo_path = self.configs.big_logo_configs.file_path
         logo = Logo.resize(
-            self.configs.big_logo_configs.file_path,
+            logo_path,
             max_width=150,
             max_height=80,
             min_height=62,
