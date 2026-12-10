@@ -13,14 +13,18 @@ from wiiflow_games_db import WiiFlow_GamesDB
 from wiiflow_rom import WiiFlow_Rom
 from wiiflow_roms_db import WiiFlow_RomsDB
 
-game_app_configs_list = []
 
-class Wii_AppFactory:    
-    game_ra_app_white_list = []
-    game_ss_app_black_list = []
+class Wii_AppFactory:
+    all_app_configs_list = []
+
+    ra_app_black_list = None
+    ra_app_white_list = None
+
+    ss_app_black_list = None
+    ss_app_white_list = None
 
     @staticmethod
-    def add_arcade_game_app_configs(
+    def add_arcade_game(
         rom_file_title: str,
         app_name: str | None = None,
         app_folder_base_name: str | None = None,
@@ -42,33 +46,43 @@ class Wii_AppFactory:
             rom=rom,
             remap=remap,
         )
-        game_app_configs_list.append(app_configs)
+        Wii_AppFactory.all_app_configs_list.append(app_configs)
 
     @staticmethod
-    def add_console_game_app_configs(rom_file_title: str, app_folder_base_name: str):
+    def add_console_game(rom_file_title: str, app_folder_base_name: str):
         rom = WiiFlow_RomsDB.query_rom(rom_file_title=rom_file_title)
         game = WiiFlow_GamesDB.query_game(rom.game_id)
 
         app_configs = Wii_AppConfigs(
             app_name=rom_file_title, app_folder_base_name=app_folder_base_name, rom=rom
         )
-        game_app_configs_list.append(app_configs)
+        Wii_AppFactory.all_app_configs_list.append(app_configs)
 
     @staticmethod
-    def export_game_ra_apps(platform: Platform):
-        for app_configs in game_app_configs_list:
-            if (
-                len(Wii_AppFactory.game_ra_app_white_list) > 0
-                and app_configs.rom.file_title
-                not in Wii_AppFactory.game_ra_app_white_list
-            ):
-                continue
+    def export_ra_apps(platform: Platform):
+        for app_configs in Wii_AppFactory.all_app_configs_list:
             app_configs.platform = platform
-            ra_app = WiiRA_App(app_configs).export_all()
+            ra_app = WiiRA_App(app_configs)
+
+            if (
+                Wii_AppFactory.ra_app_white_list is not None
+                and app_configs.rom.file_title not in Wii_AppFactory.ra_app_white_list
+            ):
+                ra_app.export_remap_file()
+                continue
+
+            if (
+                Wii_AppFactory.ra_app_black_list is not None
+                and app_configs.rom.file_title in Wii_AppFactory.ra_app_black_list
+            ):
+                ra_app.export_remap_file()
+                continue
+
+            ra_app.export_all()
 
     @staticmethod
-    def export_game_ra_vm_apps(platform: Platform):
-        for app_configs in game_app_configs_list:
+    def export_ra_vm_apps(platform: Platform):
+        for app_configs in Wii_AppFactory.all_app_configs_list:
             app_configs.cfg_file_name = (
                 f"{app_configs.rom.file_title.ljust(9, '_')}.cfg"
             )
@@ -82,11 +96,17 @@ class Wii_AppFactory:
             WiiRA_VM_App(app_configs, playlist_configs).export_all()
 
     @staticmethod
-    def export_game_ss_apps(platform: Platform):
-        for app_configs in game_app_configs_list:
+    def export_ss_apps(platform: Platform):
+        for app_configs in Wii_AppFactory.all_app_configs_list:
             if (
-                len(Wii_AppFactory.game_ss_app_black_list) > 0
-                and app_configs.rom.file_title in Wii_AppFactory.game_ss_app_black_list
+                Wii_AppFactory.ss_app_white_list is not None
+                and app_configs.rom.file_title not in Wii_AppFactory.ss_app_white_list
+            ):
+                continue
+
+            if (
+                Wii_AppFactory.ss_app_black_list is not None
+                and app_configs.rom.file_title in Wii_AppFactory.ss_app_black_list
             ):
                 continue
 
@@ -99,7 +119,7 @@ class Wii_AppFactory:
         WiiSS_Configs.settings_dict["system_directory"] = (
             f"{WiiRA_Configs.wii_data_directory(platform)}/system"
         )
-        for app_configs in game_app_configs_list:
+        for app_configs in Wii_AppFactory.all_app_configs_list:
             app_configs.cfg_file_name = f"{app_configs.rom.file_title}.cfg"
             app_configs.platform = platform
             WiiSS_App(app_configs).export_all()

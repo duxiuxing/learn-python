@@ -55,15 +55,15 @@ class WiiRA_App:
         app_configs: Wii_AppConfigs,
         playlist_configs: RA_PlaylistConfigs | None = None,
     ):
-        self.configs = app_configs
+        self.app_configs = app_configs
         self.playlist_configs = playlist_configs
 
     def app_folder_name(self):
         plugin_name = WiiFlow_Configs.plugin_name.lower()
-        if plugin_name == self.configs.app_folder_base_name:
-            return f"{self.configs.platform.drive}-{plugin_name}"
+        if plugin_name == self.app_configs.app_folder_base_name:
+            return f"{self.app_configs.platform.drive}-{plugin_name}"
         else:
-            return f"{self.configs.platform.drive}-{plugin_name}-{self.configs.app_folder_base_name}"
+            return f"{self.app_configs.platform.drive}-{plugin_name}-{self.app_configs.app_folder_base_name}"
 
     def win_app_directory(self) -> Path:
         return LocalConfigs.export_to_directory.joinpath(
@@ -71,7 +71,7 @@ class WiiRA_App:
         )
 
     def wii_app_directory(self) -> str:
-        return f"{self.configs.platform.drive}:/apps/{self.app_folder_name()}"
+        return f"{self.app_configs.platform.drive}:/apps/{self.app_folder_name()}"
 
     # 拷贝 boot.dol，如果是模拟器 App 还要拷贝 core 和 info 文件
     def export_core_files(self):
@@ -96,13 +96,13 @@ class WiiRA_App:
             dst_icon_png_path.unlink()
 
         src_icon_png_path = LocalConfigs.repository_directory.joinpath(
-            f"wii\\apps\\{self.configs.app_folder_base_name}\\icon.png",
+            f"wii\\apps\\{self.app_configs.app_folder_base_name}\\icon.png",
         )
         if src_icon_png_path.exists():
             Helper.copy_file_if_not_exist(src_icon_png_path, dst_icon_png_path)
             return
 
-        WiiRA_App.create_icon_png(self.configs, dst_icon_png_path)
+        WiiRA_App.create_icon_png(self.app_configs, dst_icon_png_path)
 
     def export_meta_xml(self):
         meta_xml_path = self.win_app_directory().joinpath("meta.xml")
@@ -112,19 +112,19 @@ class WiiRA_App:
         with open(meta_xml_path, "w", encoding="utf-8") as xml_file:
             xml_file.write('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n')
             xml_file.write('<app version="1">\n')
-            app_name = self.configs.app_name.replace("&", "&amp;")
+            app_name = self.app_configs.app_name.replace("&", "&amp;")
             xml_file.write(f"  <name>{app_name}</name>\n")
             xml_file.write("  <author>Libretro &amp; R-Sam</author>\n")
             xml_file.write(
-                f"  <version>{WiiRA_Configs.version}-{self.configs.platform.drive.upper()}</version>\n"
+                f"  <version>{WiiRA_Configs.version}-{self.app_configs.platform.drive.upper()}</version>\n"
             )
             xml_file.write(
                 f"  <release_date>{WiiRA_Configs.release_date}</release_date>\n"
             )
             xml_file.write(
-                f"  <short_description>{self.configs.short_description}</short_description>\n"
+                f"  <short_description>{self.app_configs.short_description}</short_description>\n"
             )
-            xml_file.write(f"  <long_description>{self.configs.long_description}")
+            xml_file.write(f"  <long_description>{self.app_configs.long_description}")
 
             lower_plugin_name = WiiFlow_Configs.plugin_name.lower()
             website = WiiFlow_Configs.website
@@ -134,10 +134,12 @@ class WiiRA_App:
                 xml_file.write(f"\n\nWebsite: {website}</long_description>\n")
             xml_file.write("  <ahb_access/>\n")
 
-            if self.configs.rom is not None:
+            if self.app_configs.rom is not None:
                 xml_file.write("  <arguments>\n")
-                xml_file.write(f"    <arg>{self.configs.wii_roms_directory()}</arg>\n")
-                rom_file_name = self.configs.rom.file_name().replace("&", "&amp;")
+                xml_file.write(
+                    f"    <arg>{self.app_configs.wii_roms_directory()}</arg>\n"
+                )
+                rom_file_name = self.app_configs.rom.file_name().replace("&", "&amp;")
                 xml_file.write(f"    <arg>{rom_file_name}</arg>\n")
                 xml_file.write("  </arguments>\n")
 
@@ -145,7 +147,7 @@ class WiiRA_App:
 
     def settings_dict(self):
         app_dir = self.wii_app_directory()
-        data_dir = WiiRA_Configs.wii_data_directory(self.configs.platform)
+        data_dir = WiiRA_Configs.wii_data_directory(self.app_configs.platform)
 
         settings_list = [
             # 游戏画面宽高比：0=4:3 1=16:9 22=Core provided
@@ -234,7 +236,7 @@ class WiiRA_App:
             'savestate_file_compression = "false"',
         ]
 
-        if self.configs.rom is not None:
+        if self.app_configs.rom is not None:
             settings_list.append('content_show_favorites = "false"')
             settings_list.append('content_show_history = "false"')
             settings_list.append('content_show_playlists = "false"')
@@ -242,7 +244,7 @@ class WiiRA_App:
             settings_list.append('playlist_entry_remove_enable = "2"')
             settings_list.append('quick_menu_show_add_to_favorites = "false"')
             settings_list.append('quit_on_close_content = "2"')
-        elif self.configs.use_favorites_as_playlist:
+        elif self.app_configs.use_favorites_as_playlist:
             settings_list.append('content_show_favorites = "true"')
             settings_list.append('content_show_history = "false"')
             settings_list.append('content_show_playlists = "false"')
@@ -302,7 +304,7 @@ class WiiRA_App:
         lpl_file_path = self.win_app_directory().joinpath(
             f"playlists\\{self.playlist_configs.item_db_name}",
         )
-        if self.configs.use_favorites_as_playlist:
+        if self.app_configs.use_favorites_as_playlist:
             lpl_file_path = self.win_app_directory().joinpath(
                 f"playlists\\builtin\\content_favorites.lpl"
             )
@@ -339,14 +341,14 @@ class WiiRA_App:
         LocalConfigs.export_to_directory = old_dir
 
     def export_remap_file(self):
-        if self.configs.rom is None or self.configs.remap is None:
+        if self.app_configs.rom is None or self.app_configs.remap is None:
             return
 
         src_file_path = WiiRA_Configs.repository_directory().joinpath(
-            f"remaps\\{self.configs.remap}.rmp"
+            f"remaps\\{self.app_configs.remap}.rmp"
         )
         dst_file_path = LocalConfigs.export_to_directory.joinpath(
-            f"{WiiRA_Configs.remaps_relative_directory}\\{self.configs.rom.file_title}.rmp"
+            f"{WiiRA_Configs.remaps_relative_directory}\\{self.app_configs.rom.file_title}.rmp"
         )
         if dst_file_path.exists() and dst_file_path.is_file():
             dst_file_path.unlink()
@@ -372,20 +374,20 @@ class WiiRA_App:
 
         plugin_name = WiiFlow_Configs.plugin_name.lower()
         app_folder_base_name_with_plugin_name = (
-            f"{plugin_name}-{self.configs.app_folder_base_name}"
+            f"{plugin_name}-{self.app_configs.app_folder_base_name}"
         )
-        if plugin_name == self.configs.app_folder_base_name:
+        if plugin_name == self.app_configs.app_folder_base_name:
             app_folder_base_name_with_plugin_name = plugin_name
 
         root_dir = LocalConfigs.repository_directory.joinpath("wii\\wad")
         if Helper.files_in_letter_folder():
-            letter = self.configs.app_name.upper()[0]
+            letter = self.app_configs.app_name.upper()[0]
             if letter not in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
                 letter = "#"
             root_dir = root_dir.joinpath(letter)
 
         dst_file_path = root_dir.joinpath(
-            f"{self.configs.app_folder_base_name}\\res\\boot-{app_folder_base_name_with_plugin_name}.dol"
+            f"{self.app_configs.app_folder_base_name}\\res\\boot-{app_folder_base_name_with_plugin_name}.dol"
         )
 
         Helper.verify_exist_directory_ex(dst_file_path.parent)
