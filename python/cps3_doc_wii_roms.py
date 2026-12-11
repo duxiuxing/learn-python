@@ -30,8 +30,8 @@ if __name__ == "__main__":
             "1G1R 是 one Game one ROM 的缩写，意思是一个游戏只选取一个最佳版本的 ROM 文件。\n\n"
             "下面表格里的 ROM 文件，是按照 1G1R 的策略筛选整理的，"
             f"请使用 **{WiiRA_Configs.core_name}** 核心加载这些游戏：\n\n"
-            "序号 | ROM 文件 | CRC32 | 英文名 | 中文名\n"
-            "--- | --- | --- | --- | ---\n"
+            "|序号|ROM 文件|CRC32|英文名|中文名|\n"
+            "|-|-|-|-|-|\n"
         )
 
         roms_dir = LocalConfigs.export_to_directory.joinpath(
@@ -47,7 +47,7 @@ if __name__ == "__main__":
             game = WiiFlow_GamesDB.query_game(game_id=rom.game_id)
             clean_zhcn_title = re.sub(r"\[.*?\]", "", game.zhcn_title[4:])
             doc.write(
-                f"{index} | {rom_file_name} | {rom.crc32} | {game.en_title} | {clean_zhcn_title}\n"
+                f"|{index}|{rom_file_name}|{rom.crc32}|{game.en_title}|{clean_zhcn_title}|\n"
             )
 
         doc.write(
