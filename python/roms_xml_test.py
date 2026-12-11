@@ -15,15 +15,15 @@ from wiiflow_rom import WiiFlow_Rom
 from wiiflow_roms_db import WiiFlow_RomsDB
 
 
-# 检查 roms.xml 和 WiiFlow 里面的游戏名称是否一致
+# 检查 roms.xml 和 WiiFlow 里的游戏名称是否一致
 def check_game_element():
     all_games = GamesDB.all_games()
-    print(f"在 roms.xml 中发现 {len(all_games)} 个游戏")
+    print(f"在 roms.xml 里发现 {len(all_games)} 个游戏")
     for game in all_games:
         wiiflow_game = WiiFlow_GamesDB.query_game(game_id=game.id)
         if wiiflow_game is None:
             print(
-                "【错误】roms.xml 中的 <Game> 没有在 WiiFlow 中配置："
+                "【错误】roms.xml 里的 <Game> 没有在 WiiFlow 里配置："
                 f"id = {game.id}，en_title = {game.en_title}"
             )
             continue
@@ -32,7 +32,7 @@ def check_game_element():
         zhcn_title_match = game.zhcn_title == wiiflow_game.zhcn_title
 
         if en_title_match and zhcn_title_match:
-            print(f"roms.xml 中的 <Game> 匹配：{game.en_title}，{game.zhcn_title}")
+            print(f"roms.xml 里的 <Game> 匹配：{game.en_title}，{game.zhcn_title}")
             continue
 
         en_title_msg = ""
@@ -54,15 +54,15 @@ def check_game_element():
             )
 
         print(
-            f"【错误】roms.xml 中的 <Game> 不匹配：id = {game.id}"
+            f"【错误】roms.xml 里的 <Game> 不匹配：id = {game.id}"
             f"{en_title_msg}{zhcn_title_msg}"
         )
 
 
-# 检查 roms.xml 里面 <Rom> 的 crc32 和 bytes 是否和实际文件一致
+# 检查 roms.xml 里 <Rom> 的 crc32 和 bytes 是否和实际文件一致
 def check_rom_element():
     all_roms = RomsDB.all_roms()
-    print(f"在 roms.xml 中发现 {len(all_roms)} 个 ROM 文件")
+    print(f"在 roms.xml 里发现 {len(all_roms)} 个 ROM 文件")
     all_roms_match = True
     for rom in all_roms:
         rom_file_path = ResourceFileHelper.compute_rom_file_path(
@@ -104,7 +104,7 @@ def check_rom_element():
                 )
 
             print(
-                f"【错误】roms.xml 中的 <Rom> 校验失败：file_name = {rom.file_name}"
+                f"【错误】roms.xml 里的 <Rom> 校验失败：file_name = {rom.file_name}"
                 f"{rom_crc32_msg}{rom_bytes_msg}"
             )
 

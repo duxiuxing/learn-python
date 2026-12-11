@@ -28,7 +28,7 @@ if __name__ == "__main__":
     lpl_file_path = None
     while True:
         lpl_file_path = LocalConfigs.retroarch_directory.joinpath(
-            f"playlists\\{RA_Configs.lpl_file_name}"
+            f"playlists\\{RA_Configs.default_lpl_file_name}"
         )
         print("\n即将根据 .lpl 文件导入 ROM 文件")
         print(f"默认 .lpl 文件路径：{lpl_file_path}")
@@ -123,7 +123,7 @@ if __name__ == "__main__":
             )
             if dst_rom_file_path.exists() and dst_rom_file_path.is_file():
                 print(
-                    f"【错误】ROM 文件已经存在，但未在 .xml 文件中配置：{dst_rom_file_path}"
+                    f"【错误】ROM 文件已经存在，但未在 .xml 文件里配置：{dst_rom_file_path}"
                 )
                 continue
 
@@ -140,7 +140,7 @@ if __name__ == "__main__":
     exist_roms_count = len(exist_rom_crc32_to_file_path_dict)
     if exist_roms_count > 0:
         print(
-            f"【提示】下列 .lpl 文件中 ROM 文件已经存在，无需导入（共 {exist_roms_count} 个）："
+            f"【提示】下列 .lpl 文件里 ROM 文件已经存在，无需导入（共 {exist_roms_count} 个）："
         )
         for rom_crc32, rom_file_path in exist_rom_crc32_to_file_path_dict.items():
             print(f"\t{rom_file_path} crc32={rom_crc32}")

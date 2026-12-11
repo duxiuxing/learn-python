@@ -13,11 +13,11 @@ class ResourceFileHelper:
     @staticmethod
     def compute_rom_file_path(rom: Rom, include_crc32: bool) -> Path:
         """
-        获得 rom 文件在库里面的文件路径
+        获得 rom 文件在库里的文件路径
 
         Args:
             rom (Rom): rom 文件对应的 Rom 对象
-            include_crc32 (bool): 路径中是否包含 crc32
+            include_crc32 (bool): 路径里是否包含 crc32
 
         Returns:
             Path: rom 文件的路径
@@ -44,7 +44,7 @@ class ResourceFileHelper:
         rom: Rom, folder_name: str, file_extension: str
     ) -> Path:
         """
-        获得 rom 对应的媒体文件在库里面的文件路径
+        获得 rom 对应的媒体文件在库里的文件路径
 
         Args:
             rom (Rom): rom 文件对应的 Rom 对象
@@ -68,14 +68,23 @@ class ResourceFileHelper:
         else:
             media_file_parent_dir = repository_dir.joinpath(f"media\\{folder_name}")
 
-        return media_file_parent_dir.joinpath(f"{game.en_title}{file_extension}")
+        # 优先匹配 ROM 的名字
+        file_path = media_file_parent_dir.joinpath(
+            f"{rom.file_title()}{file_extension}"
+        )
+        if not file_path.exists():
+            # 其次匹配 Game 的名字
+            file_path = media_file_parent_dir.joinpath(
+                f"{game.en_title}{file_extension}"
+            )
+        return file_path
 
     @staticmethod
     def compute_game_media_file_path(
         game: Game, folder_name: str, file_extension: str
     ) -> Path:
         """
-        获得游戏对应的媒体文件在库里面的文件路径
+        获得游戏对应的媒体文件在库里的文件路径
 
         Args:
             game (Game): 游戏对应的 Game 对象
