@@ -3,8 +3,7 @@
 from init_global_configs import Init_Global_Configs
 from local_configs import LocalConfigs
 from pathlib import Path
-from ra_configs import Platform
-from ra_configs import RA_Configs
+from ra_configs import Platform, RA_Configs
 from ra_playlist import RA_Playlist
 from ra_playlist_configs import RA_PlaylistConfigs
 from wii_app_configs import Wii_AppConfigs

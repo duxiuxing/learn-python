@@ -5,12 +5,10 @@ from games_db import GamesDB
 from init_global_configs import Init_Global_Configs
 from local_configs import LocalConfigs
 from pathlib import Path
-from ra_configs import Platform
-from ra_configs import RA_Configs
+from ra_configs import Platform, RA_Configs
 from ra_playlist import RA_Playlist
 from ra_playlist_configs import RA_PlaylistConfigs
-from ra_playlist_item import LabelType
-from ra_playlist_item import RA_PlaylistItem
+from ra_playlist_item import LabelType, RA_PlaylistItem
 from rom import Rom
 from roms_db import RomsDB
 from wiiflow_configs import WiiFlow_Configs

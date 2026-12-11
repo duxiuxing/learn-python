@@ -6,8 +6,7 @@ import re
 from init_global_configs import Init_Global_Configs
 from local_configs import LocalConfigs
 from pathlib import Path
-from ra_configs import Platform
-from ra_configs import RA_Configs
+from ra_configs import Platform, RA_Configs
 from wii_ra_configs import WiiRA_Configs
 from wiiflow_configs import WiiFlow_Configs
 from wiiflow_game import WiiFlow_Game
