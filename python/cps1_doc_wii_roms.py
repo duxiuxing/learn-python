@@ -8,8 +8,7 @@ from games_db import GamesDB
 from init_global_configs import Init_Global_Configs
 from local_configs import LocalConfigs
 from pathlib import Path
-from ra_configs import Platform
-from ra_configs import RA_Configs
+from ra_configs import Platform, RA_Configs
 from rom import Rom
 from roms_db import RomsDB
 from wii_ra_configs import WiiRA_Configs
