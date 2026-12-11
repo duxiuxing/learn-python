@@ -35,8 +35,8 @@ if __name__ == "__main__":
             f"## {WiiRA_Configs.core_name} 核心支持的游戏列表\n\n"
             "1G1R 是 one Game one ROM 的缩写，意思是一个游戏只选取一个最佳版本的 ROM 文件。\n\n"
             "下面表格里的 ROM 文件，是按照 1G1R 的策略筛选整理的：\n\n"
-            "序号 | ROM 文件 | CRC32 | 英文名 | 中文名\n"
-            "--- | --- | --- | --- | ---\n"
+            "|序号|ROM 文件|CRC32|英文名|中文名|\n"
+            "|-|-|-|-|-|\n"
         )
 
         roms_dir = LocalConfigs.export_to_directory.joinpath(
@@ -52,7 +52,7 @@ if __name__ == "__main__":
             game = WiiFlow_GamesDB.query_game(game_id=rom.game_id)
             clean_zhcn_title = re.sub(r"\[.*?\]", "", game.zhcn_title[4:])
             doc.write(
-                f"{index} | {rom_file_name} | {rom.crc32} | {game.en_title} | {clean_zhcn_title}\n"
+                f"|{index}|{rom_file_name}|{rom.crc32}|{game.en_title}|{clean_zhcn_title}|\n"
             )
 
         doc.write(
@@ -65,8 +65,8 @@ if __name__ == "__main__":
 
         doc.write(
             f"## {WiiRA_Configs.core_name} 核心不支持的游戏列表\n\n"
-            "序号 | ROM 文件 | 英文名 | 中文名 | 问题描述\n"
-            "--- | --- | --- | --- | ---\n"
+            "|序号|ROM 文件|英文名|中文名|问题描述|\n"
+            "|-|-|-|-|-|\n"
         )
 
         rom_file_name_to_bug_dict = {
@@ -79,5 +79,5 @@ if __name__ == "__main__":
             rom = RomsDB.query_rom(rom_file_name=rom_file_name)
             game = GamesDB.query_game(game_id=rom.game_id)
             doc.write(
-                f"{index} | {rom_file_name} | {game.en_title} | {game.zhcn_title[4:]} | {bug}\n"
+                f"|{index}|{rom_file_name}|{game.en_title}|{game.zhcn_title[4:]}|{bug}|\n"
             )

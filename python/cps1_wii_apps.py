@@ -3,8 +3,7 @@
 from init_global_configs import Init_Global_Configs
 from local_configs import LocalConfigs
 from pathlib import Path
-from ra_configs import Platform
-from ra_configs import RA_Configs
+from ra_configs import Platform, RA_Configs
 from ra_playlist import RA_Playlist
 from ra_playlist_configs import RA_PlaylistConfigs
 from wii_app_configs import Wii_AppConfigs
@@ -16,34 +15,34 @@ from wiiflow_configs import WiiFlow_Configs
 if __name__ == "__main__":
     Init_Global_Configs()
 
-    rm_1941 = "1941"
-    rm_ffight = "ffight"
+    rmp_1941 = "1941"
+    rmp_ffight = "ffight"
 
-    Wii_AppFactory.add_arcade_game(rom_file_title="1941", remap=rm_1941)
-    Wii_AppFactory.add_arcade_game(rom_file_title="3wonders", remap=rm_ffight)
-    Wii_AppFactory.add_arcade_game(rom_file_title="captcomm", remap=rm_ffight)
+    Wii_AppFactory.add_arcade_game(rom_file_title="1941", remap=rmp_1941)
+    Wii_AppFactory.add_arcade_game(rom_file_title="3wonders", remap=rmp_ffight)
+    Wii_AppFactory.add_arcade_game(rom_file_title="captcomm", remap=rmp_ffight)
     # 跳过 cawing，核心不支持
     # 跳过 cworld2j，日文游戏不推荐，不好玩
-    Wii_AppFactory.add_arcade_game(rom_file_title="dino", remap=rm_ffight)
-    Wii_AppFactory.add_arcade_game(rom_file_title="dynwar", remap=rm_ffight)
-    Wii_AppFactory.add_arcade_game(rom_file_title="ffight", remap=rm_ffight)
+    Wii_AppFactory.add_arcade_game(rom_file_title="dino", remap=rmp_ffight)
+    Wii_AppFactory.add_arcade_game(rom_file_title="dynwar", remap=rmp_ffight)
+    Wii_AppFactory.add_arcade_game(rom_file_title="ffight", remap=rmp_ffight)
     # 跳过 forgottn，核心不支持
     Wii_AppFactory.add_arcade_game(rom_file_title="ghouls")
-    Wii_AppFactory.add_arcade_game(rom_file_title="knights", remap=rm_ffight)
-    Wii_AppFactory.add_arcade_game(rom_file_title="kod", remap=rm_ffight)
+    Wii_AppFactory.add_arcade_game(rom_file_title="knights", remap=rmp_ffight)
+    Wii_AppFactory.add_arcade_game(rom_file_title="kod", remap=rmp_ffight)
     Wii_AppFactory.add_arcade_game(
         rom_file_title="mbombrd", app_name="Slam Masters 1 Duo"
     )
     # 跳过 megaman，洛克人 力量之战(CPS-1版)不推荐，CPS-2版才是首选
     Wii_AppFactory.add_arcade_game(rom_file_title="mercs")
     Wii_AppFactory.add_arcade_game(
-        rom_file_title="msword", app_name="Magic Sword", remap=rm_ffight
+        rom_file_title="msword", app_name="Magic Sword", remap=rmp_ffight
     )
     Wii_AppFactory.add_arcade_game(rom_file_title="mtwins")
     Wii_AppFactory.add_arcade_game(rom_file_title="nemo")
     Wii_AppFactory.add_arcade_game(rom_file_title="pang3")
     Wii_AppFactory.add_arcade_game(rom_file_title="pnickj")
-    Wii_AppFactory.add_arcade_game(rom_file_title="punisher", remap=rm_ffight)
+    Wii_AppFactory.add_arcade_game(rom_file_title="punisher", remap=rmp_ffight)
     # 跳过 qad，日文游戏不推荐，不好玩
     # 跳过 qtono2j，日文游戏不推荐，不好玩
     Wii_AppFactory.add_arcade_game(rom_file_title="sf2", app_name="Street Fighter 2")
@@ -59,7 +58,7 @@ if __name__ == "__main__":
     Wii_AppFactory.add_arcade_game(rom_file_title="unsquad")
     Wii_AppFactory.add_arcade_game(rom_file_title="varth", app_name="Varth")
     Wii_AppFactory.add_arcade_game(rom_file_title="willow")
-    Wii_AppFactory.add_arcade_game(rom_file_title="wof", remap=rm_ffight)
+    Wii_AppFactory.add_arcade_game(rom_file_title="wof", remap=rmp_ffight)
 
     plugin_ra_app_configs = Wii_AppConfigs(
         app_name="RetroArch CPS-1",

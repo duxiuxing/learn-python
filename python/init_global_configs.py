@@ -5,7 +5,6 @@ from pathlib import Path
 from ra_configs import Platform
 from ra_configs import RA_Configs
 from ra_playlist_configs import RA_PlaylistConfigs
-from rom import Rom
 from roms_xml import RomsXML
 from wii_app_configs import Wii_AppConfigs
 from wii_ra_configs import WiiRA_Configs

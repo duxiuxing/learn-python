@@ -30,8 +30,8 @@ if __name__ == "__main__":
             "1G1R 是 one Game one ROM 的缩写，意思是一个游戏只选取一个最佳版本的 ROM 文件。\n\n"
             "下面表格里的 ROM 文件，是根据 FBNeo - Arcade Games.rdb 数据库里的描述，按照 1G1R 的策略筛选整理的，"
             "请优先使用 **Arcade (FinalBurn Neo)** 核心加载这些游戏：\n\n"
-            "序号 | ROM 文件 | CRC32 | 游戏名称\n"
-            "--- | --- | --- | ---\n"
+            "|序号|ROM 文件|CRC323|游戏名称|\n"
+            "|-|-|-|-|\n"
         )
 
         index = 0
@@ -41,4 +41,4 @@ if __name__ == "__main__":
 
             game_name = re.sub(r"\[.*?\]", "", game.zhcn_title[4:])
             index = index + 1
-            doc.write(f"{index} | {rom.file_name} | {rom.crc32} | {game_name}\n")
+            doc.write(f"|{index}|{rom.file_name}|{rom.crc32}|{game_name}|\n")
