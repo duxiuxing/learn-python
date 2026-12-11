@@ -74,7 +74,7 @@ if __name__ == "__main__":
     Wii_AppFactory.add_arcade_game(rom_file_title="xmvsf")
 
     plugin_ra_app_configs = Wii_AppConfigs(
-        app_name="Capcom - CP System II",
+        app_name="RetroArch CPS-2",
         app_folder_base_name="cps2",
         rom=None,
     )
@@ -111,12 +111,9 @@ if __name__ == "__main__":
             continue
 
         print(
-            "\n1. 导出 ROM 文件\n"
-            "2. 导出 Game App (RA 核心) 到 wii-ra-apps-sd\n"
-            "3. 导出 Wiiflow Plugin App (RA 核心) 到 wiiflow-sd\n"
-            "4. 导出 Game App (SS 核心) 到 wii-ss-apps-sd\n"
-            "5. 导出 Wiiflow Plugin App (SS 核心) 到 wiiflow-sd\n"
-            "6. 导出 Game App (SS 核心) 到 wii-ss-apps-usb\n"
+            f"\n1. 创建 Wii Channel 使用的 .dol 文件\n"
+            "2. 导出 App 到 wii-apps-sd\n"
+            "3. 导出 App 到 wii-ss-apps-usb\n"
             "其他输入表示退出"
         )
         user_input = input("请输入操作的序号 > ")
@@ -124,33 +121,32 @@ if __name__ == "__main__":
         try:
             number = int(user_input)
             if number == 1:
-                # 导出 ROM 文件
-                RA_Playlist(WiiRA_App.init_playlist_configs()).export_rom_files()
+                # 创建 .dol 文件
+                for app_configs in Wii_AppFactory.all_app_configs_list:
+                    WiiRA_App(app_configs).create_forwarder_dol()
+                WiiRA_App(plugin_ra_app_configs).create_forwarder_dol()
             elif number == 2:
-                # Game App (RA 核心， SD 版)
-                Wii_AppFactory.export_game_ra_apps(Wii_AppConfigs.DEVICE_SD)
-            elif number == 3:
-                # Wiiflow Plugin App (RA 核心， SD 版)
-                plugin_ra_app_configs.device = Wii_AppConfigs.DEVICE_SD
-                plugin_ra_app_configs.use_favorites_as_playlist = False
+                # 导出 App 到 SD
+                Wii_AppFactory.ra_app_white_list = []
+                Wii_AppFactory.export_ra_apps(Platform.Wii_SD)
 
-                playlist_configs = WiiRA_App.init_playlist_configs()
+                plugin_ra_app_configs.platform = Platform.Wii_SD
+                plugin_ra_app_configs.use_favorites_as_playlist = False
+                playlist_configs = WiiFlow_Configs.create_playlist_configs(
+                    Platform.Wii_SD
+                )
                 playlist_configs.boxarts_folder = None
                 playlist_configs.logos_folder = None
-                playlist_configs.snaps_folder = None
-                playlist_configs.titles_folder = None
-
                 WiiRA_App(plugin_ra_app_configs, playlist_configs).export_all()
-            elif number == 4:
-                # Game App (SS 核心， SD 版)
-                Wii_AppFactory.export_game_ss_apps(Wii_AppConfigs.DEVICE_SD)
-            elif number == 5:
-                # Wiiflow Plugin App (SS 核心， SD 版)
-                plugin_ss_app_configs.device = Wii_AppConfigs.DEVICE_SD
+
+                # Wii_AppFactory.export_ss_apps(Platform.Wii_SD)
+                # plugin_ss_app_configs.platform = Platform.Wii_SD
+                # WiiSS_App(plugin_ss_app_configs).export_all()
+            elif number == 3:
+                # 导出 App 到 USB
+                Wii_AppFactory.export_ss_apps(Platform.Wii_USB)
+                plugin_ss_app_configs.platform = Platform.Wii_USB
                 WiiSS_App(plugin_ss_app_configs).export_all()
-            elif number == 6:
-                # Game App (SS 核心， USB 版)
-                Wii_AppFactory.export_game_ss_apps(Wii_AppConfigs.DEVICE_USB)
             else:
                 break
         except ValueError:
