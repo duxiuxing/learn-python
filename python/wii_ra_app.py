@@ -110,7 +110,7 @@ class WiiRA_App:
             dst_meta_xml_path.unlink()
 
         src_meta_xml_path = LocalConfigs.repository_directory.joinpath(
-            f"wii\\apps\\{self.app_configs.app_folder_base_name}\\meta-{self.app_configs.platform.drive}.xml",
+            f"wii\\apps\\{self.configs.app_folder_base_name}\\meta-{self.configs.platform.drive}.xml",
         )
         if src_meta_xml_path.exists():
             Helper.copy_file_if_not_exist(src_meta_xml_path, dst_meta_xml_path)
@@ -394,7 +394,7 @@ class WiiRA_App:
             root_dir = root_dir.joinpath(letter)
 
         dst_file_path = root_dir.joinpath(
-            f"{self.app_configs.app_folder_base_name}\\res\\boot-{app_folder_base_name_with_plugin_name}.dol"
+            f"{self.app_configs.app_folder_base_name}\\boot-{app_folder_base_name_with_plugin_name}.dol"
         )
 
         Helper.verify_exist_directory_ex(dst_file_path.parent)
