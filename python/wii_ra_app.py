@@ -394,7 +394,7 @@ class WiiRA_App:
             root_dir = root_dir.joinpath(letter)
 
         dst_file_path = root_dir.joinpath(
-            f"{self.app_configs.app_folder_base_name}\\res\\boot-{app_folder_base_name_with_plugin_name}.dol"
+            f"{self.app_configs.app_folder_base_name}\\boot-{app_folder_base_name_with_plugin_name}.dol"
         )
 
         Helper.verify_exist_directory_ex(dst_file_path.parent)
