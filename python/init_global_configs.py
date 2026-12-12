@@ -2,7 +2,8 @@
 
 from local_configs import LocalConfigs
 from pathlib import Path
-from ra_configs import RA_Configs
+from ra_configs import Platform, RA_Configs
+from ra_playlist_configs import RA_PlaylistConfigs
 from roms_xml import RomsXML
 from wii_app_configs import Wii_AppConfigs
 from wii_ra_configs import WiiRA_Configs
@@ -18,7 +19,7 @@ class Init_Global_Configs:
             "D:\\workspace\\github\\duxiuxing\\r-sam-hexaeco"
         )
         dir0 = "C:\\Users\\duxiu\\AppData\\Roaming\\Dolphin Emulator\\Load\\WiiSDSync"
-        dir1 = "D:\\workspace\\github\\R-Sam-1980\\hexaeco"
+        dir1 = "D:\\workspace\\github\\R-Sam-1980\\fbneo-wii"
         dir2 = "X:\\"
         LocalConfigs.export_to_directory = Path(dir1)
         LocalConfigs.import_from_directory = Path(dir2)
@@ -31,12 +32,10 @@ class Init_Global_Configs:
 
         # RA_Config
         RA_Configs.lpl_file_name = Path("FBNeo - Arcade Games.lpl")
-        RA_Configs.wii_roms_relative_directory = "arcade/fbneo"
-        # Wii_AppConfigs
-        Wii_AppConfigs.default_short_description = "Arcade Emulator"
+        RA_Configs.set_roms_relative_directory("roms\\fbn\\lite")
 
-        # WiiRA_Configs
-        WiiRA_Configs._db_name = Path("FBNeo - Arcade Games.lpl")
+        # Wii_AppConfigs
+        Wii_AppConfigs.default_short_description = "FBNeo Arcade Emulator"
 
         # WiiSS_Configs
         WiiSS_Configs.core_file_name = Path("Arcade FBNEO.dol")
@@ -50,7 +49,7 @@ class Init_Global_Configs:
 
         # WiiFlow_Configs
         WiiFlow_Configs.plugin_name = "FBNEO"
-        WiiFlow_Configs.website = "https://github.com/R-Sam-1980/hexaeco"
+        WiiFlow_Configs.website = "https://github.com/R-Sam-1980/fbneo-wii"
 
         WiiFlow_PluginsData()
         RomsXML()
