@@ -66,9 +66,9 @@ if __name__ == "__main__":
         rom=None,
     )
     plugin_ra_app_configs.long_description = (
-        "- Emulator for CPS-1 games based on RetroArch\n"
-        "- Based on a snapshot of the FB Alpha codebase from 2012\n"
-        "- Compatible with FB Alpha v0.2.97.29 ROM sets"
+        "- Emulator for CPS-1 games based on RetroArch Wii\n"
+        "- Compatible with FB Alpha v0.2.97.29 ROM sets\n"
+        "- Curated and organized by R-Sam"
     )
 
     plugin_ss_app_configs = Wii_AppConfigs(
@@ -78,10 +78,11 @@ if __name__ == "__main__":
     )
     plugin_ss_app_configs.cfg_file_name = "main.cfg"
     plugin_ss_app_configs.long_description = (
-        "- Mod By RunningSnakes based on RA-SS Hexaeco\n"
-        "- Emulator for CPS-1 games\n"
-        "- Based on a snapshot of the FB Alpha codebase from 2012\n"
-        "- Compatible with FB Alpha v0.2.97.29 ROM sets"
+        "- Emulator for CPS-1 games based on RA-SS Hexaeco\n"
+        "- Compatible with FB Alpha v0.2.97.29 ROM sets\n"
+        "- Curated and organized by R-Sam\n"
+        "- Thanks so much to RunningSnakes\n"
+        "  for sharing the SS-Hexaeco Mod 2025.7z"
     )
 
     while True:
