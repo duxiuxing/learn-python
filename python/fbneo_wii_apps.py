@@ -14,10 +14,13 @@ from wiiflow_configs import WiiFlow_Configs
 
 if __name__ == "__main__":
     Init_Global_Configs()
+    Wii_AppFactory.add_arcade_game(rom_file_title="cawing")
 
     Wii_AppFactory.add_arcade_game(
-        rom_file_title="sf2ce", app_name="Street Fighter 2 Mix"
+        rom_file_title="forgottnue", app_folder_base_name="forgottn"
     )
+
+    Wii_AppFactory.add_arcade_game(rom_file_title="sf2ce")
 
     plugin_ss_app_configs = Wii_AppConfigs(
         app_name="RA-SS FBNeo",
@@ -59,6 +62,8 @@ if __name__ == "__main__":
             if number == 1:
                 # 创建 .dol 文件
                 for app_configs in Wii_AppFactory.all_app_configs_list:
+                    if app_configs.rom.file_title == "forgottnue":
+                        continue
                     WiiRA_App(app_configs).create_forwarder_dol()
                 WiiRA_App(plugin_ss_app_configs).create_forwarder_dol()
             elif number == 2:
