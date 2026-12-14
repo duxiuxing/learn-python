@@ -105,11 +105,18 @@ class WiiRA_App:
         WiiRA_App.create_icon_png(self.app_configs, dst_icon_png_path)
 
     def export_meta_xml(self):
-        meta_xml_path = self.win_app_directory().joinpath("meta.xml")
-        if meta_xml_path.exists() and meta_xml_path.is_file():
-            meta_xml_path.unlink()
+        dst_meta_xml_path = self.win_app_directory().joinpath("meta.xml")
+        if dst_meta_xml_path.exists() and dst_meta_xml_path.is_file():
+            dst_meta_xml_path.unlink()
 
-        with open(meta_xml_path, "w", encoding="utf-8") as xml_file:
+        src_meta_xml_path = LocalConfigs.repository_directory.joinpath(
+            f"wii\\apps\\{self.configs.app_folder_base_name}\\meta-{self.configs.platform.drive}.xml",
+        )
+        if src_meta_xml_path.exists():
+            Helper.copy_file_if_not_exist(src_meta_xml_path, dst_meta_xml_path)
+            return
+
+        with open(dst_meta_xml_path, "w", encoding="utf-8") as xml_file:
             xml_file.write('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n')
             xml_file.write('<app version="1">\n')
             app_name = self.app_configs.app_name.replace("&", "&amp;")
@@ -387,7 +394,7 @@ class WiiRA_App:
             root_dir = root_dir.joinpath(letter)
 
         dst_file_path = root_dir.joinpath(
-            f"{self.app_configs.app_folder_base_name}\\res\\boot-{app_folder_base_name_with_plugin_name}.dol"
+            f"{self.app_configs.app_folder_base_name}\\boot-{app_folder_base_name_with_plugin_name}.dol"
         )
 
         Helper.verify_exist_directory_ex(dst_file_path.parent)

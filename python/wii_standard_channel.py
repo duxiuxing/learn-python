@@ -260,7 +260,7 @@ class SChannel:
             )
             return
 
-        logo_path = self.res_directory().joinpath("icon.png")
+        logo_path = self.configs.res_directory().joinpath("icon.png")
         if not logo_path.exists():
             logo_path = self.configs.big_logo_configs.file_path
         logo = Logo.resize(
