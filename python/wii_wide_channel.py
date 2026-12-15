@@ -157,6 +157,8 @@ class WBannerBigLogo:
 
 
 class WChannelConfigs:
+    icon_png_name = "IconImage.png"
+
     def __init__(self, rom_file_title, index=None):
         self.rom_file_title = rom_file_title
         self.index = index
@@ -294,7 +296,7 @@ class WChannel:
             file_path.unlink()
         icon.save(file_path)
 
-        file_path = self.configs.res_directory().joinpath("IconImage.png")
+        file_path = self.configs.res_directory().joinpath(WChannelConfigs.icon_png_name)
         if file_path.exists() and file_path.is_file():
             file_path.unlink()
         icon.resize(

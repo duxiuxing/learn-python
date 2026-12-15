@@ -1,5 +1,6 @@
 # -- coding: UTF-8 --
 
+from helper import Helper
 from local_configs import LocalConfigs
 from ra_configs import Platform
 from ra_configs import RA_Configs
@@ -75,3 +76,15 @@ class Wii_AppConfigs:
         return f"{self.platform.drive}:/{RA_Configs.roms_relative_directory[self.platform]}".replace(
             "\\", "/"
         )
+
+    def res_directory(self):
+        root_dir = LocalConfigs.repository_directory.joinpath(
+            "wii\\apps",
+        )
+        if Helper.files_in_letter_folder():
+            letter = self.app_name.upper()[0]
+            if letter not in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+                letter = "#"
+            root_dir = root_dir.joinpath(letter)
+
+        return root_dir.joinpath(self.app_folder_base_name)
