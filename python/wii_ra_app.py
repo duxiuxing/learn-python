@@ -110,7 +110,7 @@ class WiiRA_App:
             dst_meta_xml_path.unlink()
 
         src_meta_xml_path = self.app_configs.res_directory().joinpath(
-            f"meta-{self.configs.platform.drive}.xml",
+            f"meta-{self.app_configs.platform.drive}.xml",
         )
         if src_meta_xml_path.exists():
             Helper.copy_file_if_not_exist(src_meta_xml_path, dst_meta_xml_path)
