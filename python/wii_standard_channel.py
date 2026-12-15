@@ -151,6 +151,8 @@ class SBannerBigLogo:
 
 
 class SChannelConfigs:
+    icon_png_name = "IconImage.png"
+
     def __init__(self, rom_file_title, index=None):
         self.rom_file_title = rom_file_title
         self.index = index
@@ -273,7 +275,7 @@ class SChannel:
         y_offset = int((icon.height - logo.height) / 2)
         icon.paste(logo, (x_offset, y_offset), mask=logo)
 
-        file_path = self.configs.res_directory().joinpath("IconImage.png")
+        file_path = self.configs.res_directory().joinpath(SChannelConfigs.icon_png_name)
         if file_path.exists() and file_path.is_file():
             file_path.unlink()
         icon.save(file_path)
