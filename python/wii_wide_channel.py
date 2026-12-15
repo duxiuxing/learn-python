@@ -18,8 +18,6 @@ from wii_standard_channel import (
 from wiiflow_rom import WiiFlow_Rom
 from wiiflow_roms_db import WiiFlow_RomsDB
 
-w_channel_configs_list = []
-
 W_BANNER_WIDTH = 810
 W_BANNER_HEIGHT = S_BANNER_HEIGHT
 
@@ -201,8 +199,26 @@ class WChannelConfigs:
 
 
 class WChannel:
-    def __init__(self, channel_configs: WChannelConfigs):
-        self.configs = channel_configs
+    configs_list = []
+
+    @staticmethod
+    def add_configs(configs: WChannelConfigs):
+        WChannel.configs_list.append(configs)
+
+    @staticmethod
+    def create_pngs(rom_file_title_filter=None):
+        for configs in WChannel.configs_list:
+            if rom_file_title_filter is None:
+                channel = WChannel(configs)
+                channel.create_banner_png()
+                channel.create_icon_png()
+            elif rom_file_title_filter == configs.rom_file_title:
+                channel = WChannel(configs)
+                channel.create_banner_png()
+                channel.create_icon_png()
+
+    def __init__(self, configs: WChannelConfigs):
+        self.configs = configs
 
     def load_banner_bg(self):
         file_path = self.configs.res_directory().joinpath(
@@ -305,7 +321,3 @@ class WChannel:
                 S_ICON_HEIGHT,
             )
         ).save(file_path)
-
-    def create_png(self):
-        self.create_banner_png()
-        self.create_icon_png()

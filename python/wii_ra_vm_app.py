@@ -77,7 +77,7 @@ class WiiRA_VM_App:
             f"wii\\wad\\{self.configs.app_folder_base_name}\\res\\logo.png",
         )
         if not src_icon_png_path.exists():
-            game = Game(id=None, en_title=self.configs.app_name, zhcn_title=None)
+            game = Game(id=None, wcid=None, en_title=self.configs.app_name, zhcn_title=None)
             src_icon_png_path = ResourceFileHelper.compute_game_media_file_path(
                 game, "logo", ".png"
             )
