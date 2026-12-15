@@ -2,7 +2,8 @@
 
 from local_configs import LocalConfigs
 from pathlib import Path
-from ra_configs import RA_Configs
+from ra_configs import Platform, RA_Configs
+from ra_playlist_configs import RA_PlaylistConfigs
 from roms_xml import RomsXML
 from wii_app_configs import Wii_AppConfigs
 from wii_ra_configs import WiiRA_Configs
@@ -31,13 +32,9 @@ class Init_Global_Configs:
 
         # RA_Config
         RA_Configs.lpl_file_name = Path("SNK - Neo Geo.lpl")
-        RA_Configs.win_roms_relative_directory = Path("arcade\\neogeo")
-        RA_Configs.wii_roms_relative_directory = "arcade/fba/neogeo"
-        RA_Configs.android_roms_directory = "/storage/emulated/0/arcade/neogeo"
-        RA_Configs.ipad_roms_directory = "~/Documents/RetroArch/arcade/neogeo"
-        RA_Configs.ps3_roms_directory = "/dev_hdd0/game/RETROARCH/USRDIR/arcade/neogeo"
-        RA_Configs.win_roms_directory = Path("X:\\arcade\\neogeo")
-        RA_Configs.xbox_roms_directory = Path("E:\\arcade\\neogeo")
+        RA_Configs.set_roms_relative_directory("roms\\fbn\\neogeo")
+        RA_Configs.set_roms_relative_directory("roms\\fba\\neogeo", Platform.Wii_SD)
+        RA_Configs.set_roms_relative_directory("roms\\fba\\neogeo", Platform.Wii_USB)
 
         # Wii_AppConfigs
         Wii_AppConfigs.default_short_description = "SNK Neo Geo Emulator"
