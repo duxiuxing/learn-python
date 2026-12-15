@@ -29,8 +29,8 @@ if __name__ == "__main__":
     )
     plugin_ss_app_configs.cfg_file_name = "main.cfg"
     plugin_ss_app_configs.long_description = (
-        "- Unlike the full version of FBNeo Emulator\n"
-        "- Just focused games on Cave, CPS-1 and CPS-2\n"
+        "- Not the full version of FBNeo Emulator\n"
+        "- Only supports ROM files on Cave, CPS-1 and CPS-2\n"
         "- Curated and organized by R-Sam\n"
         "- Thanks so much to RunningSnakes\n"
         "  for sharing the SS-Hexaeco Mod 2025.7z"
