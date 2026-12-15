@@ -26,7 +26,7 @@ from wiiflow_roms_db import WiiFlow_RomsDB
 class WiiRA_App:
     @staticmethod
     def create_icon_png(app_configs: Wii_AppConfigs, icon_png_path: Path):
-        game = Game(id=None, en_title=app_configs.app_name, zhcn_title=None)
+        game = Game(id=None, wcid=None, en_title=app_configs.app_name, zhcn_title=None)
         src_icon_png_path = ResourceFileHelper.compute_game_media_file_path(
             game, "logo", ".png"
         )

@@ -22,6 +22,7 @@ class RomsXML:
         for game_elem in game_list_elem.findall("Game"):
             game = Game(
                 id=game_elem.attrib["id"],
+                wcid=game_elem.get("wcid"),
                 en_title=game_elem.attrib["en_title"],
                 zhcn_title=game_elem.get("zhcn_title"),
             )
