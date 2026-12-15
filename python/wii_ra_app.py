@@ -95,8 +95,8 @@ class WiiRA_App:
         if dst_icon_png_path.exists() and dst_icon_png_path.is_file():
             dst_icon_png_path.unlink()
 
-        src_icon_png_path = LocalConfigs.repository_directory.joinpath(
-            f"wii\\apps\\{self.app_configs.app_folder_base_name}\\icon.png",
+        src_icon_png_path = self.app_configs.res_directory().joinpath(
+            "icon.png",
         )
         if src_icon_png_path.exists():
             Helper.copy_file_if_not_exist(src_icon_png_path, dst_icon_png_path)
@@ -109,8 +109,8 @@ class WiiRA_App:
         if dst_meta_xml_path.exists() and dst_meta_xml_path.is_file():
             dst_meta_xml_path.unlink()
 
-        src_meta_xml_path = LocalConfigs.repository_directory.joinpath(
-            f"wii\\apps\\{self.configs.app_folder_base_name}\\meta-{self.configs.platform.drive}.xml",
+        src_meta_xml_path = self.app_configs.res_directory().joinpath(
+            f"meta-{self.configs.platform.drive}.xml",
         )
         if src_meta_xml_path.exists():
             Helper.copy_file_if_not_exist(src_meta_xml_path, dst_meta_xml_path)
